@@ -1,0 +1,7 @@
+{
+  "name": "motus-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motus.Market — The Humanity Index landing + submission endpoint",
+  "engines": { "node": "20.x" }
+}

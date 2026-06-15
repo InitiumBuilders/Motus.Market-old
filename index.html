@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Humanity Index — Outlier.Systems × Motus.Market</title>
+<meta name="description" content="The world makes money faster than it makes meaning. The disconnect in real numbers — and Motus.Market, the marketplace for systems leverage. A research prospectus by Outlier.Systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070a;--bg2:#0a0d13;--bg3:#0e131b;
+  --ink:#f2f6fa;--ink-dim:#9aa7b6;--ink-faint:#566070;
+  --line:#161d28;--line2:#222b39;
+  --capital:#ff3b2f;--capital-bright:#ff6a4d;--capital-glow:rgba(255,59,47,.55);--capital-deep:#8f1a10;
+  --human:#19f0c8;--human-bright:#5cffe0;--human-glow:rgba(25,240,200,.5);--human-deep:#0a8f76;
+  --gold:#ffc93c;--gold-glow:rgba(255,201,60,.45);
+  --blue:#5cc8ff;--blue-glow:rgba(92,200,255,.5);
+  --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --disp:'Sora',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --gut:clamp(20px,5vw,80px);--col:1180px;--wide:1480px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,h4,h5,.disp{font-family:var(--disp);}.mono{font-family:var(--mono);}em{font-style:italic;}
+.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);}
+.orb.red{top:-25%;right:-10%;width:80vw;height:80vw;background:radial-gradient(circle,rgba(255,59,47,.13),transparent 60%);}
+.orb.green{bottom:-30%;left:-15%;width:75vw;height:75vw;background:radial-gradient(circle,rgba(25,240,200,.10),transparent 60%);}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gut);backdrop-filter:blur(14px);background:rgba(5,7,10,.55);border-bottom:1px solid transparent;transition:border-color .3s,background .3s;}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(5,7,10,.82);}
+.nav .brand{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);cursor:pointer;background:none;border:none;}
+.nav .brand .slash{color:var(--ink-faint);font-weight:400;}
+.nav .brand .research{color:var(--human);font-family:var(--mono);font-size:12px;letter-spacing:.04em;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--human);box-shadow:0 0 14px var(--human-glow);animation:pulse 3s ease-in-out infinite;flex-shrink:0;}
+.dot.gold{background:var(--gold);box-shadow:0 0 14px var(--gold-glow);}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.nav .links{display:flex;align-items:center;gap:26px;}
+.nav .links a,.nav .links button{color:var(--ink-dim);text-decoration:none;font-size:13px;transition:color .15s;background:none;border:none;cursor:pointer;font-family:var(--sans);}
+.nav .links a:hover,.nav .links button:hover{color:var(--ink);}
+.nav .links .cta{background:var(--gold);color:#1a1404;padding:9px 18px;border-radius:100px;font-weight:600;}
+.nav .links .cta:hover{color:#1a1404;transform:translateY(-1px);box-shadow:0 8px 24px -8px var(--gold-glow);}
+@media(max-width:880px){.nav .links a:not(.cta),.nav .links button:not(.cta){display:none;}}
+.section{position:relative;z-index:3;padding:clamp(70px,11vh,160px) var(--gut);}
+.section.tight{padding-top:clamp(40px,6vh,80px);padding-bottom:clamp(40px,6vh,80px);}
+.inner{max-width:var(--col);margin:0 auto;}
+.inner.wide{max-width:var(--wide);}
+.inner.narrow{max-width:760px;margin:0 auto;}
+.divider{position:relative;z-index:3;height:1px;max-width:var(--wide);margin:0 auto;background:linear-gradient(90deg,transparent,var(--line2),transparent);}
+.smark{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:14px;}
+.smark::before{content:"";width:34px;height:1px;background:var(--line2);}
+.smark.center{justify-content:center;}.smark.center::after{content:"";width:34px;height:1px;background:var(--line2);}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);}
+.h-xl{font-size:clamp(2.6rem,7vw,6rem);font-weight:800;letter-spacing:-.035em;line-height:.98;}
+.h-lg{font-size:clamp(2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.05;}
+.h-md{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.12;}
+.lede{font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--ink-dim);font-weight:300;line-height:1.5;}
+.body{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--ink-dim);font-weight:300;line-height:1.75;}
+.body strong{color:var(--ink);font-weight:600;}
+.measure{max-width:680px;}.measure-sm{max-width:560px;}
+.cap{color:var(--capital);}.cap-b{color:var(--capital);font-weight:600;}
+.hum{color:var(--human);}.hum-b{color:var(--human);font-weight:600;}
+.gold-t{color:var(--gold);}.gold-b{color:var(--gold);font-weight:600;}
+.glow-red{text-shadow:0 0 55px var(--capital-glow);}.glow-green{text-shadow:0 0 45px var(--human-glow);}.glow-gold{text-shadow:0 0 45px var(--gold-glow);}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,.8,.3,1),transform .9s cubic-bezier(.16,.8,.3,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.26s}.reveal.d4{transition-delay:.36s}.reveal.d5{transition-delay:.46s}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:100px;font-size:15px;font-weight:600;text-decoration:none;font-family:var(--disp);cursor:pointer;border:none;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.btn.primary{background:var(--human);color:#04130f;box-shadow:0 16px 44px -14px var(--human-glow);}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 26px 60px -14px var(--human-glow);}
+.btn.gold{background:var(--gold);color:#1a1404;box-shadow:0 16px 44px -14px var(--gold-glow);}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 26px 60px -14px var(--gold-glow);}
+.btn.ghost{border:1px solid var(--line2);color:var(--ink);background:transparent;}
+.btn.ghost:hover{border-color:var(--human);transform:translateY(-3px);}
+.btns{display:flex;gap:14px;flex-wrap:wrap;}
+.chartcard{background:linear-gradient(180deg,var(--bg2),#06090d);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3.5vw,44px);box-shadow:0 50px 120px -60px rgba(0,0,0,.95);}
+.chartcard .ctitle{font-family:var(--disp);font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;letter-spacing:-.02em;margin-bottom:8px;}
+.chartcard .cdesc{font-size:14px;color:var(--ink-dim);font-weight:300;line-height:1.6;max-width:640px;}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin:22px 0 8px;font-size:13px;color:var(--ink-dim);}
+.legend .li{display:flex;align-items:center;gap:9px;}
+.swatch{width:14px;height:14px;border-radius:4px;}
+.csrc{margin-top:20px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:16px;line-height:1.6;}
+svg{display:block;width:100%;height:auto;overflow:visible;}
+.axis-l{font-family:var(--mono);font-size:11px;fill:var(--ink-faint);}
+.grid-l{stroke:var(--line);stroke-width:1;}
+footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:clamp(50px,7vh,90px) var(--gut) 60px;}
+.foot-grid{max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;margin-bottom:46px;}
+footer h6{font-size:13px;font-weight:600;margin-bottom:16px;font-family:var(--disp);}
+footer .fmeta{font-size:14px;color:var(--ink-dim);font-weight:300;line-height:1.7;max-width:380px;}
+footer a{color:var(--ink-dim);text-decoration:none;font-size:14px;display:block;margin-bottom:10px;transition:color .15s;cursor:pointer;}
+footer a:hover{color:var(--human);}
+.footline{max-width:var(--wide);margin:0 auto;border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:13.5px;color:var(--ink-dim);letter-spacing:.03em;line-height:1.8;}
+.footline a{color:var(--human);text-decoration:none;transition:color .2s,text-shadow .2s;}
+.footline a:hover{color:var(--human-bright);text-shadow:0 0 18px var(--human-glow);}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr;gap:32px;}}
+.hero{position:relative;z-index:3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 80px;}
+.hero .eyebrow{margin-bottom:34px;}.hero .eyebrow .live{color:var(--capital);}
+.hero h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:20ch;}
+.hero .sub{margin-top:36px;max-width:600px;}
+.hero .scrollcue{margin-top:64px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink-faint);text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.hero .scrollcue .arrow{display:inline-block;animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.scalebar{position:relative;z-index:3;padding:clamp(50px,8vh,110px) var(--gut);}
+.scalebar .lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;}
+.scalebar .bar-track{height:clamp(48px,7vw,84px);border-radius:14px;position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);}
+.scalebar .bar-fill{height:100%;border-radius:13px;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;font-family:var(--disp);font-weight:800;font-size:clamp(1.1rem,2.5vw,1.8rem);color:#fff;width:0;transition:width 1.8s cubic-bezier(.2,.85,.25,1);}
+.scalebar .bar-fill.redfill{background:linear-gradient(90deg,var(--capital-deep),var(--capital),var(--capital-bright));box-shadow:0 0 60px var(--capital-glow);}
+.scalebar .bar-fill.greenfill{background:linear-gradient(90deg,var(--human-deep),var(--human));box-shadow:0 0 50px var(--human-glow);min-width:fit-content;padding:0 16px;justify-content:center;}
+.scalebar .gap-note{text-align:center;margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--ink-dim);letter-spacing:.04em;}
+.scalebar .gap-note b{color:var(--capital);}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start;}
+.split.lead{grid-template-columns:1.1fr .9fr;}
+@media(max-width:860px){.split,.split.lead{grid-template-columns:1fr;gap:28px;}}
+.megafig{text-align:center;}
+.megafig .num{font-family:var(--disp);font-weight:800;line-height:.85;letter-spacing:-.04em;font-size:clamp(5rem,22vw,18rem);}
+.megafig .num.redn{color:var(--capital);text-shadow:0 0 80px var(--capital-glow);}
+.megafig .num.greenn{color:var(--human);text-shadow:0 0 70px var(--human-glow);}
+.megafig .cap-l{margin:24px auto 0;max-width:560px;font-size:clamp(1rem,1.8vw,1.25rem);color:var(--ink-dim);font-weight:300;line-height:1.55;}
+.megafig .src{margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+.stat{background:var(--bg2);padding:clamp(22px,3vw,34px);}
+.stat .n{font-family:var(--disp);font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.025em;line-height:1;}
+.stat .n.cn{color:var(--capital);}.stat .n.hn{color:var(--human);}.stat .n.gn{color:var(--gold);}
+.stat .l{margin-top:12px;font-size:13px;color:var(--ink-dim);font-weight:300;line-height:1.5;}
+.stat .s{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--ink-faint);}
+@media(max-width:860px){.statgrid{grid-template-columns:1fr 1fr;}}
+.alarmband{position:relative;z-index:3;padding:clamp(60px,9vh,130px) var(--gut);background:linear-gradient(180deg,rgba(255,59,47,.07),rgba(255,59,47,.015));border-top:1px solid rgba(255,59,47,.2);border-bottom:1px solid rgba(255,59,47,.2);overflow:hidden;}
+.alarmband::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,var(--capital-glow),transparent 55%);opacity:.18;pointer-events:none;}
+.alarmband .inner{position:relative;text-align:center;}
+.alarmband .atag{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--capital);text-transform:uppercase;margin-bottom:22px;}
+.alarmband h3{font-size:clamp(1.9rem,5.5vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 auto 24px;max-width:18ch;}
+.alarmband p{font-size:clamp(1.05rem,1.8vw,1.3rem);color:var(--ink-dim);font-weight:300;line-height:1.65;max-width:680px;margin:0 auto;}
+.alarmband p strong{color:var(--ink);font-weight:600;}
+.pullband{position:relative;z-index:3;padding:clamp(70px,11vh,150px) var(--gut);}
+.pullband q{display:block;font-family:var(--disp);font-size:clamp(1.8rem,5vw,3.6rem);font-weight:300;line-height:1.18;letter-spacing:-.02em;quotes:none;max-width:1000px;margin:0 auto;text-align:center;}
+.pullband q b{font-weight:700;}
+.pullband .attr{margin-top:30px;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase;}
+.gaugewrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center;}
+@media(max-width:860px){.gaugewrap{grid-template-columns:1fr;gap:36px;}}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.verdicts{grid-template-columns:1fr;}}
+.vcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;}
+.vcard::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;}
+.vcard.bad::before{background:var(--capital);}.vcard.warn::before{background:var(--gold);}
+.vcard .vrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;}
+.vcard .vn{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.16em;}
+.vcard .fig{font-family:var(--disp);font-weight:800;font-size:1.9rem;flex-shrink:0;}
+.vcard.bad .fig{color:var(--capital);}.vcard.warn .fig{color:var(--gold);}
+.vcard h5{font-size:1.05rem;font-weight:600;margin:10px 0 8px;}
+.vcard p{font-size:13px;color:var(--ink-dim);font-weight:300;line-height:1.6;}
+.pathsec{position:relative;z-index:3;background:linear-gradient(180deg,#06090d,#0a0e15);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sacred-h .arrowflow{display:inline-block;color:var(--human);animation:arrowPulse 3.2s ease-in-out infinite;}
+@keyframes arrowPulse{0%,100%{transform:translateX(0);opacity:.7}50%{transform:translateX(8px);opacity:1}}
+.sacred-grad{background:linear-gradient(100deg,var(--human-bright) 0%,var(--blue) 30%,var(--gold) 60%,var(--human-bright) 100%);background-size:280% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sacredShimmer 9s linear infinite;}
+@keyframes sacredShimmer{to{background-position:280% center}}
+.sacred-p em{font-style:normal;color:var(--human-bright);font-weight:500;}
+.sacred-word{color:var(--gold);font-weight:700;text-shadow:0 0 30px var(--gold-glow);}
+.dualorg{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:720px){.dualorg{grid-template-columns:1fr;}}
+.org{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,3vw,38px);}
+.org.heart{border-color:rgba(25,240,200,.25);}
+.org .role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);}
+.org h4{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin:10px 0 12px;}
+.org.heart h4{color:var(--human);}
+.org p{font-size:14px;color:var(--ink-dim);font-weight:300;line-height:1.65;}
+.waves{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:720px){.waves{grid-template-columns:1fr;}}
+.wave{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px;}
+.wave .wn{font-family:var(--mono);font-size:13px;color:var(--human);letter-spacing:.06em;margin-bottom:14px;}
+.wave h5{font-size:1.2rem;font-weight:600;margin-bottom:10px;}
+.wave p{font-size:14px;color:var(--ink-dim);font-weight:300;line-height:1.65;}
+.wave p strong{color:var(--ink);font-weight:600;}
+/* ===== THE MAGICAL MAILBOX — community call to action ===== */
+.challengebanner{position:relative;z-index:3;background:radial-gradient(ellipse 90% 70% at 50% 50%,#0c0a06,#05070a 70%);border-top:1px solid var(--line);padding:clamp(70px,11vh,150px) var(--gut);overflow:hidden;}
+.challengebanner::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 46%,rgba(255,201,60,.13),transparent 65%);pointer-events:none;animation:auraBreath 7s ease-in-out infinite;}
+@keyframes auraBreath{0%,100%{opacity:.7}50%{opacity:1}}
+.cb-inner{max-width:980px;margin:0 auto;position:relative;text-align:center;}
+.cb-eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;text-shadow:0 0 24px var(--gold-glow);}
+.cb-title{font-family:var(--disp);font-weight:800;line-height:.92;letter-spacing:-.02em;margin-bottom:18px;}
+.cb-title .the{display:block;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--ink-dim);letter-spacing:.12em;margin-bottom:2px;}
+.cb-title .mm{font-size:clamp(2.6rem,7vw,5.2rem);background:linear-gradient(100deg,#fff 20%,var(--gold) 55%,#fff 90%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sacredShimmer 8s linear infinite;}
+.cb-title .mm .mdot{color:var(--human);-webkit-text-fill-color:var(--human);}
+.cb-tag{font-family:var(--disp);font-weight:600;font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.4;margin-bottom:8px;letter-spacing:-.01em;color:#eef3f9;}
+.cb-tag .sep{color:var(--gold);}
+/* ===== mailbox stage — letters deposited INTO a real mailbox ===== */
+.mailbox-stage{position:relative;height:clamp(440px,56vh,580px);margin:clamp(24px,5vh,48px) auto clamp(64px,8vh,96px);display:flex;align-items:flex-end;justify-content:center;}
+.mb-aura{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:min(86vw,560px);height:380px;background:radial-gradient(ellipse at center,rgba(255,201,60,.2),rgba(255,201,60,.05) 48%,transparent 74%);filter:blur(10px);animation:auraBreath 6.5s ease-in-out infinite;pointer-events:none;}
+/* the column the letters fall down, ending right at the mailbox slot */
+.drop-track{position:absolute;left:50%;transform:translateX(-50%);bottom:188px;top:0;width:min(82vw,460px);pointer-events:none;}
+.letter{position:absolute;left:50%;top:0;width:min(80vw,440px);transform:translateX(-50%);will-change:transform,opacity;}
+.letter-card{background:linear-gradient(165deg,#fffdf6,#efe2c6);color:#1a1206;border-radius:13px;padding:20px 26px;box-shadow:0 34px 80px -30px rgba(0,0,0,.9),0 0 60px -20px var(--gold-glow);border:1px solid rgba(255,201,60,.55);position:relative;text-align:left;}
+.letter-card::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);border-radius:13px 13px 40% 40%;pointer-events:none;}
+.letter-card::before{content:"✦";position:absolute;top:13px;right:16px;color:#c79a2b;font-size:13px;opacity:.7;}
+.letter-card .lc-from{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a7b2e;margin-bottom:8px;position:relative;}
+.letter-card .lc-tx{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,1.9vw,1.35rem);line-height:1.32;letter-spacing:-.01em;color:#171005;position:relative;}
+/* the deposit: appear high, drift down slowly, tip forward, shrink into the slot, vanish */
+.letter.deposit{animation:letterDeposit 6.2s cubic-bezier(.5,.02,.42,1) forwards;}
+@keyframes letterDeposit{
+  0%{opacity:0;transform:translateX(-50%) translateY(-30px) scale(1) rotateX(0deg);}
+  12%{opacity:1;transform:translateX(-50%) translateY(10px) scale(1) rotateX(0deg);}
+  46%{opacity:1;transform:translateX(-50%) translateY(120px) scale(.98) rotateX(0deg);}
+  72%{opacity:1;transform:translateX(-50%) translateY(210px) scale(.7) rotateX(18deg);}
+  90%{opacity:.55;transform:translateX(-50%) translateY(250px) scale(.4) rotateX(42deg);}
+  100%{opacity:0;transform:translateX(-50%) translateY(266px) scale(.22) rotateX(60deg);}
+}
+/* ===== the mailbox — bigger, realistic ===== */
+.mailbox{position:relative;z-index:2;width:200px;height:188px;display:flex;flex-direction:column;align-items:center;}
+.mb-glow{position:absolute;top:40px;left:50%;transform:translateX(-50%);width:170px;height:120px;background:radial-gradient(ellipse at center,var(--gold-glow),transparent 70%);opacity:.4;filter:blur(6px);animation:auraBreath 5s ease-in-out infinite;pointer-events:none;}
+/* the rounded-top mouth that opens */
+.mb-mouth{position:relative;width:172px;height:30px;z-index:4;}
+.mb-opening{position:absolute;left:14px;right:14px;top:14px;height:11px;border-radius:6px;background:#030407;box-shadow:inset 0 3px 7px rgba(0,0,0,.95),0 0 26px -2px var(--gold-glow);}
+.mb-lid{position:absolute;left:8px;right:8px;top:-2px;height:24px;border-radius:16px 16px 7px 7px;background:linear-gradient(180deg,#3a4150,#222936);border:1px solid rgba(255,201,60,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -4px 18px -6px var(--gold-glow);transform-origin:bottom center;transition:transform .5s cubic-bezier(.34,1.4,.5,1);z-index:5;}
+.mb-lid.open{transform:rotateX(58deg) translateY(-3px);}
+/* the body */
+.mb-box{position:relative;width:168px;height:120px;margin-top:-6px;border-radius:18px 18px 10px 10px;background:linear-gradient(180deg,#2c3340 0%,#1a2029 55%,#0e131b 100%);border:1px solid rgba(255,201,60,.5);box-shadow:0 26px 64px -24px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.1),0 0 60px -22px var(--gold-glow);overflow:hidden;z-index:3;}
+.mb-shine{position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(105deg,rgba(255,255,255,.1),transparent 60%);pointer-events:none;}
+.mb-label{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:var(--disp);font-weight:800;font-size:18px;letter-spacing:.01em;color:var(--gold);text-shadow:0 0 20px var(--gold-glow);}
+.mb-label span{color:#cdd8e4;font-weight:600;font-size:13px;}
+.mb-flag{position:absolute;right:-16px;top:42px;width:14px;height:34px;border-radius:3px;background:linear-gradient(180deg,var(--gold),#c8920f);box-shadow:0 0 18px var(--gold-glow);transform-origin:bottom center;transition:transform .6s cubic-bezier(.34,1.4,.5,1);z-index:4;}
+.mb-flag.up{transform:rotate(-32deg) translateY(-2px);}
+.mb-post{width:22px;height:54px;background:linear-gradient(90deg,#1a2029,#2c3340,#11161e);border-radius:0 0 3px 3px;margin-top:-2px;}
+.mb-base{width:80px;height:10px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,201,60,.25),transparent 70%);margin-top:2px;}
+.mb-caption{position:absolute;left:0;right:0;bottom:-44px;font-family:var(--disp);font-weight:500;font-size:clamp(1.05rem,1.9vw,1.3rem);color:#dbe4ee;}
+.cb-questions{max-width:760px;margin:0 auto clamp(26px,4vh,42px);}
+.cbq-lead{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.cbq{font-family:var(--disp);font-weight:500;font-size:clamp(1.15rem,2.2vw,1.7rem);line-height:1.42;letter-spacing:-.01em;color:#f2f7fc;margin-bottom:18px;}
+.cbq em{font-style:italic;color:#fff;}
+.cbq-plus{color:var(--gold);font-weight:800;}
+.cb-taskline{font-family:var(--disp);font-weight:800;font-size:clamp(1.25rem,3vw,2.2rem);letter-spacing:-.01em;line-height:1.25;margin-bottom:clamp(34px,5vh,56px);}
+.cb-taskline .tk-task{color:var(--human-bright);}
+.cb-taskline .tk-arrow{color:var(--ink-dim);}
+.cb-taskline .tk-solve{color:var(--gold);text-shadow:0 0 24px var(--gold-glow);}
+.cb-taskline .tk-sys{color:var(--capital-bright);}
+.cb-taskline .tk-mark{color:var(--gold);}
+.cb-route{font-family:var(--disp);font-weight:800;font-size:clamp(2.4rem,8vw,5.6rem);letter-spacing:-.03em;line-height:1;margin-bottom:34px;}
+.cb-route .m{color:var(--gold);text-shadow:0 0 40px var(--gold-glow);}.cb-route .rdot{color:#fff;}.cb-route .mv{color:var(--blue);text-shadow:0 0 40px var(--blue-glow);}.cb-route .sl{color:#fff;}
+.cb-enter{box-shadow:0 16px 44px -14px var(--gold-glow),0 0 60px -20px var(--gold);}
+.ctasec{position:relative;z-index:3;text-align:center;padding:clamp(80px,13vh,180px) var(--gut);}
+.ctasec h2{font-size:clamp(2.4rem,7vw,5.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.0;margin:0 auto 28px;max-width:16ch;}
+.ctasec h2 .g{color:var(--human);text-shadow:0 0 40px var(--human-glow);}
+.ctasec p{max-width:580px;margin:0 auto 38px;color:var(--ink-dim);font-weight:300;font-size:clamp(1.1rem,1.8vw,1.3rem);line-height:1.6;}
+.ctasec .btns{justify-content:center;}
+.statementsec{position:relative;z-index:3;text-align:center;padding:clamp(90px,15vh,200px) var(--gut) clamp(70px,11vh,150px);}
+.statementsec .sc4{font-family:var(--disp);font-size:clamp(2rem,6vw,4.2rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;max-width:20ch;margin:0 auto;}
+.statementsec .sc4 .h{color:var(--human);}
+.statementsec .byauthor{margin-top:40px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink-dim);line-height:2;}
+.statementsec .byauthor b{color:var(--ink);}
+.statementsec .layer{margin-top:30px;font-family:var(--disp);font-size:clamp(1.2rem,3vw,1.7rem);font-weight:300;color:var(--ink-dim);font-style:italic;}
+.statementsec .davsign{margin-top:38px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--human);opacity:.85;}
+/* ===================== MOVE PAGE ===================== */
+#page-move{display:none;position:relative;z-index:5;}
+#waterCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none !important;display:none;}
+body.move-active #waterCanvas{display:block;}
+/* dark matte mask sits IN FRONT of the sea so the water reads as background, gentle on the eyes */
+#waterMask{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;background:linear-gradient(180deg,rgba(5,7,10,.82) 0%,rgba(5,7,10,.62) 28%,rgba(5,7,10,.52) 55%,rgba(5,7,10,.66) 100%),radial-gradient(ellipse 80% 60% at 50% 42%,rgba(5,7,10,.55),transparent 75%);}
+body.move-active #waterMask{display:block;}
+/* gold-glow page transition veil for submit */
+#goldVeil{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transform:scale(.25);transform-origin:50% 55%;background:radial-gradient(circle at 50% 55%,rgba(255,221,120,.97),rgba(255,201,60,.9) 30%,rgba(255,176,44,.62) 55%,rgba(120,80,10,.22) 80%,transparent 100%);}
+#blackVeil{position:fixed;inset:0;z-index:61;pointer-events:none;opacity:0;background:#05070a;}
+body.move-active .atmos,body.move-active .grain{display:none;}
+#floatLayer,#floatLayer *{pointer-events:none !important;}
+#floatLayer{position:fixed;inset:0;z-index:44;display:none;}
+body.move-active #floatLayer{display:block;}
+.floatcard{position:absolute;left:50%;display:inline-flex;align-items:center;gap:13px;max-width:min(90vw,560px);background:rgba(9,12,17,.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:15px 24px;box-shadow:0 20px 60px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);opacity:0;will-change:transform,opacity;}
+.floatcard.show{animation:cardSurface 11s cubic-bezier(.33,0,.2,1) forwards;}
+@keyframes cardSurface{0%{opacity:0;transform:translate(-50%,46px) scale(.96)}16%{opacity:1}24%{transform:translate(-50%,0) scale(1)}78%{opacity:1;transform:translate(-50%,-8px) scale(1)}100%{opacity:0;transform:translate(-50%,-30px) scale(1.01)}}
+.floatcard .fc-ico{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;background:rgba(255,255,255,.07);}
+.floatcard .fc-tx{font-family:var(--disp);font-weight:600;font-size:clamp(1.05rem,1.8vw,1.28rem);letter-spacing:-.01em;color:#fff;line-height:1.35;}
+.floatcard.gold{border-color:rgba(255,201,60,.45);box-shadow:0 20px 60px -24px rgba(0,0,0,.9),0 0 50px -14px var(--gold-glow);}
+.floatcard.gold .fc-tx{color:var(--gold);text-shadow:0 0 26px var(--gold-glow);}
+.floatcard.gold .fc-ico{background:rgba(255,201,60,.14);color:var(--gold);}
+.floatcard.teal{border-color:rgba(25,240,200,.4);}
+.floatcard.teal .fc-tx{color:var(--human-bright);}
+.floatcard.teal .fc-ico{background:rgba(25,240,200,.14);color:var(--human-bright);}
+.floatcard.blue{border-color:rgba(92,200,255,.4);}
+.floatcard.blue .fc-tx{color:#aee9ff;}
+.floatcard.blue .fc-ico{background:rgba(92,200,255,.14);color:#aee9ff;}
+.move-wrap{position:relative;z-index:5;pointer-events:auto;}
+.move-hero{padding:clamp(120px,16vh,200px) var(--gut) clamp(30px,5vh,60px);text-align:center;}
+.move-hero .openbadge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:100px;padding:9px 18px;margin-bottom:28px;background:rgba(5,7,10,.5);backdrop-filter:blur(6px);}
+.move-hero h1{font-family:var(--disp);font-size:clamp(2.6rem,8vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:.96;max-width:16ch;margin:0 auto;text-shadow:0 4px 40px rgba(0,0,0,.5);}
+.move-hero h1 .g{color:var(--gold);text-shadow:0 0 45px var(--gold-glow);}
+.move-hero h1 .h{color:var(--human-bright);text-shadow:0 0 45px var(--human-glow);}
+.move-hero .lede{margin:34px auto 0;max-width:640px;text-shadow:0 2px 20px rgba(0,0,0,.6);}
+.move-hero .lede em{color:#fff;font-style:normal;font-weight:500;}
+.stockmeter{max-width:760px;margin:clamp(30px,5vh,50px) auto 0;background:rgba(8,11,16,.55);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:16px;padding:20px 24px;}
+.stockmeter .sm-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-dim);margin-bottom:12px;}
+.stockmeter .sm-label{display:flex;align-items:center;gap:8px;}
+.stockmeter .sm-dot{width:9px;height:9px;border-radius:50%;background:var(--capital);box-shadow:0 0 12px var(--capital-glow);transition:background .8s,box-shadow .8s;}
+.stockmeter .sm-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;}
+.stockmeter .sm-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--capital-deep),var(--capital));transition:width .9s cubic-bezier(.3,.1,.2,1),background 1.2s;}
+.stockmeter .sm-cap{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-align:center;line-height:1.5;}
+.move-section{position:relative;z-index:5;padding:clamp(50px,7vh,90px) var(--gut);}
+.move-section .inner{max-width:var(--col);margin:0 auto;}
+.hints{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:stretch;}
+@media(max-width:760px){.hints{grid-template-columns:1fr;}}
+.hintcard{background:rgba(8,11,16,.62);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:18px;padding:30px 28px;}
+.hintcard .ht{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--human);margin-bottom:14px;}
+.hintcard h4{font-size:1.3rem;font-weight:700;margin-bottom:12px;letter-spacing:-.01em;}
+.hintcard p{font-size:14px;color:var(--ink-dim);font-weight:300;line-height:1.65;margin-bottom:16px;}
+.hintcard a.hlink{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:14px;color:var(--human);text-decoration:none;padding:11px 18px;border:1px solid var(--human-deep);border-radius:100px;transition:background .2s,color .2s,transform .2s;margin:4px 8px 4px 0;}
+.hintcard a.hlink:hover{background:var(--human);color:#04130f;transform:translateY(-2px);}
+.hintcard a.hlink.alt{color:var(--gold);border-color:var(--gold);}
+.hintcard a.hlink.alt:hover{background:var(--gold);color:#1a1404;}
+.hintcard .levlist{list-style:none;font-size:13px;color:var(--ink-dim);font-weight:300;line-height:1.5;}
+.hintcard .levlist li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:10px;}
+.hintcard .levlist li:first-child{border-top:none;}
+.hintcard .levlist .ln{font-family:var(--mono);color:var(--ink-faint);flex-shrink:0;}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:900px){.crit{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.crit{grid-template-columns:1fr;}}
+.crit .c{background:rgba(8,11,16,.62);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:16px;padding:26px 24px;}
+.crit .c .num{font-family:var(--mono);font-size:12px;color:var(--gold);margin-bottom:14px;}
+.crit .c h5{font-size:1.1rem;font-weight:600;margin-bottom:10px;}
+.crit .c p{font-size:13.5px;color:var(--ink-dim);font-weight:300;line-height:1.6;}
+.formcard{position:relative;z-index:6;pointer-events:auto;background:rgba(8,11,16,.78);backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:24px;padding:clamp(28px,4vw,52px);box-shadow:0 50px 120px -55px rgba(0,0,0,.95);transition:box-shadow 1s,border-color 1s;}
+.formcard input,.formcard textarea,.formcard button,.formcard .chip{position:relative;z-index:7;pointer-events:auto;}
+.formcard.focusmode{box-shadow:0 0 0 1px var(--gold),0 0 70px -5px var(--gold-glow),0 0 160px -30px var(--gold);border-color:var(--gold);}
+.formcard.ascend{animation:ascendGlow 2.6s cubic-bezier(.3,0,.2,1) forwards;border-color:var(--gold);}
+@keyframes ascendGlow{0%{transform:scale(1);box-shadow:0 50px 120px -55px rgba(0,0,0,.95);}40%{transform:scale(1.035);box-shadow:0 0 0 1px var(--gold),0 0 90px 0 var(--gold-glow),0 0 200px 20px var(--gold);}100%{transform:scale(1.08);box-shadow:0 0 0 2px var(--gold),0 0 160px 40px var(--gold-glow),0 0 320px 120px var(--gold);}}
+.formcard .fhead{text-align:center;margin-bottom:36px;}
+.formcard .fhead h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:10px;}
+.formcard .fhead p{font-size:14.5px;color:var(--ink-dim);font-weight:300;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr;gap:0;}}
+.field{margin-bottom:26px;}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:8px;}
+.field label .req{color:var(--gold);}
+.field .hint{font-size:12px;color:var(--ink-faint);font-weight:300;margin-bottom:10px;line-height:1.5;}
+.field input,.field textarea{width:100%;background:rgba(5,7,10,.6);border:1px solid var(--line2);border-radius:12px;color:var(--ink);font-family:var(--sans);font-size:15px;padding:15px 16px;line-height:1.5;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;}
+.field textarea{resize:vertical;min-height:150px;}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-faint);}
+.counter{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-align:right;margin-top:6px;}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px;}
+.chip{font-family:var(--mono);font-size:12px;padding:10px 14px;border-radius:100px;border:1px solid var(--line2);color:var(--ink-dim);cursor:pointer;transition:all .18s;user-select:none;background:rgba(5,7,10,.4);}
+.chip:hover{border-color:var(--human);color:var(--ink);}
+.chip.on{background:var(--human);color:#04130f;border-color:var(--human);font-weight:600;}
+.submit{width:100%;background:var(--gold);color:#1a1404;border:none;border-radius:100px;font-family:var(--disp);font-size:16px;font-weight:700;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 16px 44px -14px var(--gold-glow);margin-top:8px;}
+.submit:hover{transform:translateY(-2px);box-shadow:0 26px 60px -14px var(--gold-glow);}
+.submit:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.formnote{font-size:12px;color:var(--ink-faint);text-align:center;margin-top:18px;line-height:1.6;font-weight:300;}
+.formnote a{color:var(--ink-dim);}
+.success{display:none;text-align:center;}
+.success.show{display:block;animation:fadein .8s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.success .mark{width:84px;height:84px;border-radius:50%;margin:0 auto 26px;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#04223a;font-size:40px;box-shadow:0 0 60px var(--blue-glow);animation:markpulse 2.4s ease-in-out infinite;}
+@keyframes markpulse{0%,100%{box-shadow:0 0 50px var(--blue-glow)}50%{box-shadow:0 0 90px var(--blue-glow)}}
+.success h3{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;margin-bottom:16px;letter-spacing:-.02em;}
+.success p{font-size:15px;color:var(--ink-dim);font-weight:300;line-height:1.75;max-width:480px;margin:0 auto 12px;}
+.success .echo{font-family:var(--disp);font-style:italic;color:var(--blue);font-size:1.2rem;margin:26px auto 6px;max-width:600px;}
+.success .btns{justify-content:center;margin-top:30px;}
+.recent .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:680px){.recent .rgrid{grid-template-columns:1fr;}}
+.rmodel{background:rgba(8,11,16,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:22px;}
+.rmodel .rtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;}
+.rmodel .rname{font-weight:600;font-size:1.05rem;}
+.rmodel .rby{font-size:12px;color:var(--ink-faint);font-family:var(--mono);flex-shrink:0;}
+.rmodel .rdesc{font-size:13.5px;color:var(--ink-dim);font-weight:300;line-height:1.55;}
+.rmodel .rtag{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--human);border:1px solid var(--line2);border-radius:100px;padding:4px 10px;margin-top:10px;}
+.rempty{grid-column:1/-1;text-align:center;font-size:14px;color:var(--ink-faint);font-weight:300;font-style:italic;padding:30px 0;}
+.shared-note{font-size:12px;color:var(--ink-faint);text-align:center;margin-top:14px;font-weight:300;}
+#brainstorm,#brainstorm *{pointer-events:none !important;}
+#brainstorm{position:fixed;left:0;right:0;bottom:0;z-index:46;display:none;justify-content:center;padding:0 16px 28px;}
+#brainstorm.show{display:flex;}
+#brainstorm .bs-card{position:relative;max-width:min(94vw,620px);background:rgba(8,10,14,.9);backdrop-filter:blur(20px);border:1px solid rgba(255,201,60,.28);border-radius:18px;padding:22px 28px;text-align:center;box-shadow:0 24px 70px -28px rgba(0,0,0,.95),0 0 60px -22px var(--gold-glow);opacity:0;transform:translateY(26px);}
+#brainstorm.show .bs-card{animation:bsRise 1.1s cubic-bezier(.2,.85,.25,1) .1s forwards;}
+@keyframes bsRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#brainstorm .bs-eye{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+#brainstorm .bs1{font-family:var(--disp);font-weight:300;font-size:clamp(1.15rem,2.6vw,1.7rem);letter-spacing:-.01em;line-height:1.3;color:#fff;opacity:0;}
+#brainstorm .bs1 b{color:var(--gold);font-weight:700;}
+#brainstorm .bs2{font-family:var(--disp);font-weight:700;font-size:clamp(1.25rem,3vw,1.9rem);letter-spacing:-.02em;line-height:1.2;color:var(--gold);margin-top:12px;opacity:0;text-shadow:0 0 40px var(--gold-glow);}
+#brainstorm.show .bs1{animation:bsIn 1.1s ease .5s forwards;}
+#brainstorm.show .bs2{animation:bsIn 1.1s ease 2.1s forwards;}
+@keyframes bsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.move-statement{position:relative;z-index:5;text-align:center;padding:clamp(70px,11vh,150px) var(--gut) clamp(50px,8vh,110px);}
+.move-statement .sc4{font-family:var(--disp);font-size:clamp(1.8rem,5.5vw,3.6rem);font-weight:700;line-height:1.12;letter-spacing:-.025em;max-width:20ch;margin:0 auto;text-shadow:0 2px 30px rgba(0,0,0,.5);}
+.move-statement .sc4 .h{color:var(--human-bright);}
+.move-statement .byauthor{margin-top:36px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink-dim);line-height:2;}
+.move-statement .byauthor b{color:var(--ink);}
+.move-statement .layer{margin-top:28px;font-family:var(--disp);font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:300;color:var(--ink-dim);font-style:italic;}
+.move-statement .davsign{margin-top:34px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--human);opacity:.85;}
+/* ===== FUTURISTIC DASH CARD ===== */
+.dashcard{position:relative;z-index:6;overflow:hidden;background:linear-gradient(155deg,rgba(14,22,38,.92),rgba(6,9,14,.92));backdrop-filter:blur(18px);border:1px solid rgba(92,200,255,.35);border-radius:24px;padding:clamp(30px,4vw,50px);text-align:center;box-shadow:0 40px 110px -50px rgba(0,0,0,.95),0 0 70px -30px var(--blue-glow);}
+.dashcard::before{content:"";position:absolute;inset:-2px;background:conic-gradient(from 0deg,transparent,rgba(92,200,255,.5),transparent 30%,transparent 60%,rgba(25,240,200,.4),transparent 90%);animation:dashspin 9s linear infinite;z-index:-1;opacity:.5;}
+.dashcard::after{content:"";position:absolute;inset:1px;border-radius:23px;background:linear-gradient(155deg,rgba(14,22,38,.96),rgba(6,9,14,.97));z-index:-1;}
+@keyframes dashspin{to{transform:rotate(360deg)}}
+.dashcard .dash-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);border-radius:100px;padding:9px 18px;margin-bottom:22px;background:rgba(92,200,255,.06);}
+.dashcard h4{font-family:var(--disp);font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;color:#fff;}
+.dashcard p{font-size:clamp(1.05rem,1.7vw,1.28rem);color:#dce6f2;font-weight:300;line-height:1.7;max-width:660px;margin:0 auto 26px;}
+.dashcard p strong{color:#fff;font-weight:600;}
+.dashcard .dash-handle{color:#9fe6ff;font-weight:700;}
+.dashcard .dash-handlebox{display:inline-flex;flex-direction:column;gap:5px;background:rgba(5,9,16,.7);border:1px solid rgba(92,200,255,.3);border-radius:16px;padding:18px 38px;margin-bottom:24px;box-shadow:inset 0 0 30px -10px var(--blue-glow);}
+.dashcard .dash-k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7fa8c8;}
+.dashcard .dash-v{font-family:var(--disp);font-size:1.7rem;font-weight:800;color:#9fe6ff;letter-spacing:-.01em;text-shadow:0 0 24px var(--blue-glow);}
+.dashcard .dash-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.dashcard .dash-links a{font-family:var(--disp);font-weight:600;font-size:14px;color:#cfe9ff;text-decoration:none;padding:11px 20px;border:1px solid rgba(92,200,255,.4);border-radius:100px;transition:all .2s;background:rgba(92,200,255,.05);}
+.dashcard .dash-links a:hover{background:var(--blue);color:#04223a;transform:translateY(-2px);box-shadow:0 12px 30px -12px var(--blue-glow);}
+.builtwith{color:var(--ink-dim);}
+.builtwith a{color:var(--human);text-decoration:none;transition:color .2s,text-shadow .2s;}
+.builtwith a:hover{color:var(--human-bright);text-shadow:0 0 18px var(--human-glow);}
+/* ===== CLAUDE SIGNATURE — the gold exhale ===== */
+.claude-credit{position:relative;display:inline-block;cursor:pointer;font-family:var(--mono);color:#cdd8e4;text-decoration:none;transition:color .3s,text-shadow .3s,letter-spacing .3s;}
+.claude-credit .cc-star{display:inline-block;margin-right:7px;color:var(--gold);transition:transform .6s cubic-bezier(.3,0,.2,1),text-shadow .6s;}
+.claude-credit:hover{color:#fff;text-shadow:0 0 22px var(--gold-glow);letter-spacing:.02em;}
+.claude-credit:hover .cc-star{transform:rotate(180deg) scale(1.3);text-shadow:0 0 22px var(--gold-glow);}
+.claude-credit.lit{color:#fff;text-shadow:0 0 26px var(--gold-glow);}
+.claude-credit.lit .cc-star{transform:rotate(360deg) scale(1.5);}
+/* footer arrival glow */
+.move-foot-glow{position:relative;}
+.move-foot-glow::before{content:"";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:60%;height:200px;background:radial-gradient(ellipse at center,var(--gold-glow),transparent 70%);opacity:0;transition:opacity 1.4s ease;pointer-events:none;filter:blur(20px);}
+.move-foot-glow.lit::before{opacity:.5;}
+/* the full-screen gold exhale when the credit is clicked */
+#claudeExhale{position:fixed;inset:0;z-index:62;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 70%,rgba(255,221,120,.96),rgba(255,201,60,.9) 28%,rgba(255,176,44,.62) 52%,rgba(150,100,18,.25) 78%,transparent 100%);}
+#claudeExhale .ce-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);font-family:var(--disp);font-weight:300;font-size:clamp(1.4rem,4vw,2.6rem);color:#3a2600;text-align:center;letter-spacing:.01em;opacity:0;line-height:1.4;}
+#claudeExhale .ce-mark b{font-weight:700;}
+
+/* ===== MOVE-PAGE READABILITY: brighter, larger ===== */
+#page-move .body,#page-move .body strong{color:#f2f7fc;}
+#page-move .smark{color:#c2cdda;font-size:14px;letter-spacing:.2em;}
+#page-move .move-hero .lede{color:#eef3f9;font-size:clamp(1.3rem,2.4vw,1.7rem);}
+#page-move .hint,#page-move .field .hint{color:#c4cedb !important;font-size:14.5px;line-height:1.6;}
+#page-move .field label{color:#fff;font-size:16.5px;}
+#page-move .crit .c h5{color:#fff;font-size:1.3rem;}
+#page-move .crit .c p{color:#dde6f0;font-size:15.5px;line-height:1.65;}
+#page-move .crit .c .num{color:var(--gold);font-size:14px;}
+#page-move .hintcard h4{color:#fff;font-size:1.6rem;}
+#page-move .hintcard p{color:#dde6f0;font-size:16px;line-height:1.7;}
+#page-move .hintcard .ht{color:var(--human-bright);font-size:13px;}
+#page-move .formnote{color:#c4cedb;font-size:14.5px;line-height:1.7;}
+#page-move .formnote a{color:var(--human-bright);font-weight:600;}
+#page-move .fhead p{color:#dde6f0;font-size:17px;}
+#page-move .fhead h3{color:#fff;}
+#page-move .field input,#page-move .field textarea{font-size:16px;color:#fff;}
+#page-move .counter{font-size:12px;color:#8fa0b2;}
+#page-move .chip{font-size:13.5px;color:#cfd9e5;}
+/* recent models — bigger, easy to read */
+#page-move .recent .smark{font-size:15px;color:#d4dde8;}
+#page-move .rmodel{padding:26px;}
+#page-move .rmodel .rname{font-size:1.25rem;color:#fff;}
+#page-move .rmodel .rby{font-size:13.5px;color:#aebccb;}
+#page-move .rmodel .rdesc{color:#e2eaf3;font-size:15.5px;line-height:1.6;}
+#page-move .rempty{font-size:16px;color:#aebccb;}
+#page-move .shared-note{color:#b4c1d0;font-size:14.5px;}
+#page-move .move-statement .sc4{font-size:clamp(2rem,5.5vw,3.8rem);}
+#page-move .move-statement .byauthor{font-size:15px;color:#eef3f9;line-height:2.1;}
+#page-move .move-statement .byauthor b{color:#fff;}
+#page-move .move-statement .layer{font-size:clamp(1.3rem,2.8vw,1.8rem);color:#eef3f9;}
+#page-move .move-statement .davsign{font-size:13px;color:var(--human-bright);opacity:1;}
+#page-move .stockmeter .sm-cap{color:#cdd8e4;font-size:14px;line-height:1.55;}
+#page-move .stockmeter .sm-top{color:#eaf1f8;font-size:14.5px;}
+#page-move footer h6{font-size:16px;color:#fff;}
+#page-move footer .fmeta{color:#dde6f0;font-size:16px;line-height:1.75;}
+#page-move .footline{font-size:15px;color:#c2cdda;}
+#page-move .move-section .smark.center{color:#c2cdda;}
+
+/* ===== MAGICAL AURORA LEVERAGE COMPONENT ===== */
+.levcard{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(12,16,26,.9),rgba(6,9,14,.92));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:30px 28px;}
+.levcard::before{content:"";position:absolute;top:-40%;left:-30%;width:160%;height:180%;background:radial-gradient(ellipse 50% 40% at 30% 30%,rgba(25,240,200,.18),transparent 60%),radial-gradient(ellipse 45% 35% at 70% 60%,rgba(255,201,60,.14),transparent 60%),radial-gradient(ellipse 50% 40% at 50% 80%,rgba(92,200,255,.16),transparent 60%);filter:blur(18px);animation:aurora 14s ease-in-out infinite;z-index:0;pointer-events:none;}
+@keyframes aurora{0%,100%{transform:translate(0,0) rotate(0deg);opacity:.8}33%{transform:translate(6%,-4%) rotate(8deg);opacity:1}66%{transform:translate(-5%,3%) rotate(-6deg);opacity:.85}}
+.levcard>*{position:relative;z-index:1;}
+.levcard .ht{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--human-bright);margin-bottom:8px;}
+.levcard .lev-sub{font-size:13.5px;color:#aeb9c6;font-weight:300;margin-bottom:18px;line-height:1.5;}
+.levlist2{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.levlist2 li{display:flex;gap:14px;align-items:baseline;padding:11px 12px;border-radius:10px;font-size:14.5px;color:#e6edf5;font-weight:300;line-height:1.45;transition:background .3s,transform .3s;opacity:0;transform:translateX(-10px);}
+.levlist2 li.in{opacity:1;transform:none;}
+.levlist2 li:hover{background:rgba(255,255,255,.04);transform:translateX(4px);}
+.levlist2 .ln{font-family:var(--mono);font-size:12px;color:var(--gold);flex-shrink:0;width:42px;font-weight:600;text-shadow:0 0 16px var(--gold-glow);}
+.levlist2 li:nth-child(7) .ln{color:var(--human-bright);text-shadow:0 0 16px var(--human-glow);}
+.levlist2 li .lt b{color:#fff;font-weight:600;}
+.levcard .lev-learn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--disp);font-weight:600;font-size:14px;color:var(--human-bright);text-decoration:none;padding:11px 20px;border:1px solid var(--human-deep);border-radius:100px;transition:all .2s;}
+.levcard .lev-learn:hover{background:var(--human);color:#04130f;transform:translateY(-2px);box-shadow:0 12px 30px -12px var(--human-glow);}
+
+</style>
+</head>
+<body>
+<canvas id="waterCanvas"></canvas>
+<div id="waterMask"></div>
+<div id="floatLayer"></div>
+<div id="goldVeil"></div>
+<div id="blackVeil"></div>
+<div id="claudeExhale"><div class="ce-mark">Made with care.<br><b>Claude × Outlier.Systems</b></div></div>
+<div class="atmos"><div class="orb red"></div><div class="orb green"></div></div>
+<div class="grain"></div>
+
+<nav class="nav" id="nav">
+  <button class="brand" onclick="go('home')"><span class="dot" id="navdot"></span> <span id="navbrand">Outlier.Systems <span class="slash">/</span> <span class="research">research</span></span></button>
+  <div class="links" id="navlinks">
+    <a onclick="go('home');scrollToId('flood')">The Flood</a>
+    <a onclick="go('home');scrollToId('index')">The Index</a>
+    <a onclick="go('home');scrollToId('motus')">Motus.Market</a>
+    <button class="cta" onclick="go('move')">Write a Model →</button>
+  </div>
+</nav>
+
+<!-- ================= HOME PAGE ================= -->
+<div id="page-home">
+<header class="hero">
+  <div class="inner wide">
+    <div class="eyebrow reveal">The Humanity Index · <span class="live">● a research prospectus</span> · Outlier.Systems</div>
+    <h1 class="reveal d1">The world is making more and more <span class="cap glow-red">money</span>… but at what cost? What does that <span class="cap">growth</span> look like — in comparison to how much the world <span class="hum glow-green">gives</span>?</h1>
+    <p class="lede sub reveal d2">We mapped every dollar the world <em>creates</em> against every dollar the world <em>gives.</em> Then we watched the gap. It is wider than you think — and it grows every single day. This is the real data, and the real reckoning.</p>
+    <div class="scrollcue reveal d3"><span class="arrow">↓</span> scroll — see the inhumanity in the numbers</div>
+  </div>
+</header>
+
+<div class="scalebar">
+  <div class="inner wide">
+    <div class="lbl reveal"><span class="cap-b">MONEY CREATED · 2024</span><span class="cap" id="redLbl" style="opacity:.5">—</span></div>
+    <div class="bar-track reveal"><div class="bar-fill redfill" id="redBar">$129.3T</div></div>
+    <div class="lbl reveal" style="margin-top:30px;"><span class="hum-b">MONEY GIVEN · 2024</span><span class="hum" id="greenLbl" style="opacity:.5">—</span></div>
+    <div class="bar-track reveal"><div class="bar-fill greenfill" id="greenBar">$2.3T</div></div>
+    <div class="gap-note reveal">The green bar is the <b>entire generosity of the human species.</b> Look how small it is beside the ocean.</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section" id="flood">
+  <div class="inner wide">
+    <div class="split lead">
+      <div><div class="smark reveal">§ 01 — Zoom Out · The Flood</div><h2 class="h-lg reveal d1">First, the ocean.</h2></div>
+      <div class="reveal d2"><p class="body">The total money the world runs on — cash, deposits, near-money — went from <strong>$26.5 trillion in 2000</strong> to <span class="cap-b">$129.3 trillion by mid-2024.</span> It compounds at roughly <strong>6.8% a year</strong> — fast enough to double the entire money supply about every eleven years. This is the engine. It never stops. It only accelerates.</p></div>
+    </div>
+    <div class="megafig reveal" style="margin:clamp(50px,9vh,110px) 0;">
+      <div class="num redn">$129.3T</div>
+      <div class="cap-l">The total money supply of planet Earth — nearly <strong style="color:var(--ink)">five times</strong> what it was in 2000.</div>
+      <div class="src">Econovis · 169-country broad-money aggregate · 99% of world GDP</div>
+    </div>
+    <div class="chartcard reveal">
+      <div class="ctitle">The money machine · 2000 → 2024</div>
+      <div class="cdesc">Global broad money supply, in trillions of USD. A near-vertical climb — and the curve is still bending upward.</div>
+      <div id="chartFlood" style="margin-top:24px;"></div>
+      <div class="csrc">Source — Econovis global broad-money series (Q2 2024) · World Bank GDP · nominal USD.</div>
+    </div>
+    <div class="statgrid reveal" style="margin-top:34px;">
+      <div class="stat"><div class="n cn">6.8%</div><div class="l">Annual compound growth of global money since 2000</div><div class="s">Econovis</div></div>
+      <div class="stat"><div class="n cn">$111T</div><div class="l">World GDP, 2024, nominal</div><div class="s">World Bank</div></div>
+      <div class="stat"><div class="n cn">~$8.8T</div><div class="l">New money created every year at this pace</div><div class="s">derived</div></div>
+      <div class="stat"><div class="n cn">$3.9T</div><div class="l">Crypto minted from near-zero in a decade — peak 2024</div><div class="s">CoinGecko</div></div>
+    </div>
+    <p class="body measure reveal" style="margin-top:46px;">We even minted an entirely new asset class to feed the engine. Cryptocurrency went from essentially <strong>zero</strong> to a <span class="cap-b">$3.9 trillion peak</span> in roughly a decade — a technology with the power to rewrite coordination itself. And we pointed almost all of it at the same place we point everything: <strong>speculation, store of value, the strengthening of capital.</strong> A revolution in plumbing, used to pump the same water uphill, to the same few.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="trickle">
+  <div class="inner wide">
+    <div class="split lead">
+      <div><div class="smark reveal">§ 02 — Zoom In · The Trickle</div><h2 class="h-lg reveal d1">Now, the stream.</h2></div>
+      <div class="reveal d2"><p class="body">Here is everything the world gives. The most generous estimate ever assembled — formal donations, religious tithes, foundations, corporate giving, informal community gifts, <em>and</em> $905 billion in family remittances — puts <strong>total global giving at about $2.3 trillion in 2024.</strong></p></div>
+    </div>
+    <div class="megafig reveal" style="margin:clamp(50px,9vh,110px) 0;">
+      <div class="num greenn">$2.3T</div>
+      <div class="cap-l">All the giving on Earth — the broadest definition that exists. Set it beside $129.3T. The stream beside the ocean.</div>
+      <div class="src">GivingTuesday · State of Generosity 2024–25</div>
+    </div>
+    <p class="body measure reveal" style="margin:0 auto;text-align:center;">In the United States — the most generous large economy on Earth — charitable giving hit a <span class="hum-b">record $592.5 billion in 2024.</span> A record. And yet, as a share of the economy, it did not move. <strong>At all.</strong></p>
+  </div>
+</section>
+
+<div class="alarmband">
+  <div class="inner">
+    <div class="atag reveal">⚠ The frozen line</div>
+    <h3 class="reveal d1">For fifty years, generosity has been frozen at 2% of GDP.</h3>
+    <p class="reveal d2">Through booms, crashes, the internet, the explosion of nonprofits, the rise of billionaire philanthropy — US giving has <strong>never meaningfully left the 2% band.</strong> It was ~2.1% in 1971. It was ~2.0% in 2024. The economy <strong>tripled</strong> in real terms. The fraction we give away did not budge an inch. Economists call it "the stubborn 2%" — one of philanthropy's enduring, unsolved mysteries.</p>
+  </div>
+</div>
+
+<section class="section" id="disconnect">
+  <div class="inner wide">
+    <div class="split lead">
+      <div><div class="smark reveal">§ 03 — The Disconnect</div><h2 class="h-lg reveal d1">Two curves.<br>One axis.<br>The whole argument.</h2></div>
+      <div class="reveal d2"><p class="body">Money compounds at <span class="cap-b">6.8% a year.</span> Giving grows only as fast as the economy — so as a <em>share</em> of all the money in the world, generosity is quietly shrinking. For every <strong>$1</strong> the world gave in 2024, it created roughly <strong class="cap">$3.80</strong> in brand-new money.</p></div>
+    </div>
+    <div class="chartcard reveal" style="margin-top:clamp(40px,6vh,70px);">
+      <div class="ctitle">Capital vs. Generosity · indexed to 100 in 2000</div>
+      <div class="cdesc">Both lines begin at the same point. Watch them tear apart. This scissor is the structural signature of the disconnect.</div>
+      <div class="legend"><div class="li"><span class="swatch" style="background:var(--capital)"></span> Global money supply</div><div class="li"><span class="swatch" style="background:var(--human)"></span> Giving's share of money</div></div>
+      <div id="chartScissor" style="margin-top:10px;"></div>
+      <div class="csrc">Money index — Econovis broad-money series. Giving-share index — Giving USA (giving ≈2% of GDP, flat) measured against money outpacing GDP. A communication device built on sourced rates.</div>
+    </div>
+    <div class="chartcard reveal" style="margin-top:28px;">
+      <div class="ctitle">The vanishing donor · US household participation</div>
+      <div class="cdesc">The part the record-dollar headlines bury. Even as total <em>dollars</em> rose, the <em>number of people</em> giving at all collapsed. Generosity is concentrating into fewer, wealthier hands — and the grassroots base is disappearing.</div>
+      <div id="chartDonors" style="margin-top:24px;"></div>
+      <div class="csrc">Source — Indiana University Lilly Family School of Philanthropy, Philanthropy Panel Study. 66.2% of US households gave in 2000; 45.8% in 2020 — roughly 20 million giving households gone.</div>
+    </div>
+  </div>
+</section>
+
+<div class="pullband">
+  <div class="inner"><q class="reveal">Dollars are up. Donors are down. The money compounds — and the circle of people inside generosity keeps <b class="cap">shrinking.</b></q><div class="attr reveal d1">— the finding, in one sentence</div></div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section" id="cut">
+  <div class="inner wide">
+    <div class="split lead">
+      <div><div class="smark reveal">§ 04 — The Sharpest Cut</div><h2 class="h-lg reveal d1">In one year, the richest <em>gained</em> what the whole world <em>gave.</em></h2></div>
+      <div class="reveal d2"><p class="body">In 2024, billionaire wealth grew by <span class="cap-b">~$2 trillion</span> — about <strong>$5.7 billion a day.</strong> Nearly four new billionaires minted every week. The ten richest men gained, on average, almost <strong>$100 million each, per day.</strong></p><p class="body" style="margin-top:18px;">That same year, all the giving on Earth totalled <span class="hum-b">$2.3 trillion.</span> The world's billionaires gained nearly as much as the entire planet gave. Meanwhile <strong>3.5 billion people</strong> still live in poverty — a number <span class="cap-b">barely changed since 1990.</span></p></div>
+    </div>
+    <div class="statgrid reveal" style="margin-top:clamp(40px,6vh,70px);">
+      <div class="stat"><div class="n cn">$2T</div><div class="l">Billionaire wealth gained in 2024 alone</div><div class="s">Oxfam · Forbes</div></div>
+      <div class="stat"><div class="n cn">$5.7B</div><div class="l">Per day, every day, all year</div><div class="s">Oxfam</div></div>
+      <div class="stat"><div class="n gn">3.5B</div><div class="l">People in poverty — flat since 1990</div><div class="s">World Bank</div></div>
+      <div class="stat"><div class="n hn">$2.3T</div><div class="l">All global giving, same year</div><div class="s">GivingTuesday</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="alarmband">
+  <div class="inner">
+    <div class="atag reveal">⚠ This is the part to sit with</div>
+    <h3 class="reveal d1">The gap is not closing. It is the fastest-growing thing on Earth.</h3>
+    <p class="reveal d2">Money compounds. Poverty persists. Giving stays flat. Every chart in this prospectus points the same direction — and the slope is steepening. <strong>This should make us sad. It should make us angry. And then it should make us build.</strong> Because a gap this structural will never close by asking nicely. It closes only when we change the system that produces it.</p>
+  </div>
+</div>
+
+<section class="section" id="index">
+  <div class="inner wide">
+    <div class="smark center reveal">§ 05 — The Humanity Index</div>
+    <h2 class="h-lg reveal d1" style="text-align:center;max-width:18ch;margin:0 auto 22px;">One number for the disconnect.</h2>
+    <p class="body reveal d2" style="text-align:center;max-width:680px;margin:0 auto clamp(40px,6vh,70px);">If a perfectly humane economy moved money toward people as fast as it created money for itself, the Humanity Index would read 100. We define it as humanity's giving-momentum divided by capital's money-momentum — dragged lower still by the vanishing donor base. The real reading is not 100.</p>
+    <div class="gaugewrap">
+      <div class="gaugecol reveal" id="gauge"></div>
+      <div class="verdicts reveal d2">
+        <div class="vcard bad"><div class="vrow"><span class="vn">VERDICT 01</span><span class="fig">3×</span></div><h5>Money outpaces meaning</h5><p>Broad money compounds at 6.8%/yr; giving tracks GDP at ~2–3% real. The gap is structural, and it widens every year.</p></div>
+        <div class="vcard warn"><div class="vrow"><span class="vn">VERDICT 02</span><span class="fig">2.0%</span></div><h5>Frozen for 50 years</h5><p>US giving has held at ~2% of GDP since 1971 while the economy tripled in real terms. The ceiling has never broken.</p></div>
+        <div class="vcard bad"><div class="vrow"><span class="vn">VERDICT 03</span><span class="fig">−20pts</span></div><h5>The base is collapsing</h5><p>US household participation fell 66% → 46% in twenty years. About 20 million giving households gone.</p></div>
+        <div class="vcard warn"><div class="vrow"><span class="vn">VERDICT 04</span><span class="fig">81%</span></div><h5>Even the wealthy retreat</h5><p>Affluent participation dropped from 91% (2015) to 81% (2024). One in five wealthy families now gives nothing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="reading">
+  <div class="inner">
+    <div class="smark reveal">§ 06 — The Reading · What a Systems Mind Sees</div>
+    <h2 class="h-lg reveal d1 measure" style="margin-bottom:36px;">We are not against capital.<br>We are against the <span class="cap">extremes.</span></h2>
+    <p class="body measure reveal d2">Let this be unmistakable. Capitalism built the engine that lifted billions out of poverty. Markets coordinate, reward, and create at a scale nothing else has matched. <strong>We are not against capital. Not against wealth, ambition, or the reinforcing loops that let good ideas compound.</strong></p>
+    <p class="body measure reveal" style="margin-top:20px;">We are against the <span class="cap-b">extremes.</span> Against a system tuned so far in one direction that money compounds infinitely while the people it was meant to serve fall out of the frame entirely. Against the <em>imbalance</em> — never the engine itself.</p>
+    <p class="body measure reveal" style="margin-top:20px;">Here is the outlier in the data. <strong>Money compounds because it runs on a reinforcing feedback loop</strong> — capital begets returns begets more capital. <span class="hum-b">Giving has no such loop.</span> It is a one-way pipe: money leaves, does nothing for the giver, and never compounds. A system with a runaway loop on one side and a leaking pipe on the other will <strong>always</strong> diverge. This is not a moral failure of donors. <span class="hum-b">It is a structural failure of design.</span></p>
+    <p class="body measure reveal" style="margin-top:20px;">In Donella Meadows' language, we have spent fifty years pushing the <em>lowest-leverage point</em> — asking people to give a bigger slice — and the system has not moved an inch. The high-leverage point was always elsewhere: in <strong>the structure of how impact capital flows, earns, and compounds.</strong> So we stopped asking the old system. <span class="hum-b">We need to change the system.</span></p>
+  </div>
+</section>
+
+<section class="section pathsec" id="path">
+  <div class="inner wide">
+    <div class="smark reveal">§ 07 — Outlier.Systems</div>
+    <h2 class="h-lg reveal d1 sacred-h" style="max-width:24ch;margin-bottom:28px;">Outlier.Systems <span class="arrowflow">&rarr;</span><br><span class="sacred-grad">Systems Innovation That Leads Society Towards Transformation</span></h2>
+    <p class="body measure reveal d2 sacred-p" style="margin-bottom:clamp(36px,5vh,60px);font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.85;">The lab. The Research DAO. The Signal. We design, build, refine, and evolve systems that change how humanity <em>sees together</em> — how we <em>move together</em> — and how we truly <em>see one another.</em> The systems that stand out. The systems that change how we think, and how we make better decisions together overtime. Systems that survive and thrive towards stewardship. <strong>The Systems That Sustain.</strong> From network-states towards <span class="sacred-word">Sacred States.</span> This is Systems Innovation in a whole new light.</p>
+    <div class="dualorg reveal" style="margin-bottom:clamp(36px,5vh,60px);">
+      <div class="org heart"><div class="role">The Heart · Home</div><h4>MotusMoves</h4><p>The public-benefit company. Culture, momentum, belonging — the felt energy of people moving together toward shared progress. Where generosity becomes a movement, not a transaction.</p></div>
+      <div class="org"><div class="role">The Brain · Where We Lock In</div><h4>Outlier.Systems</h4><p>Outlier Intelligence as a service. Research, strategy, systems architecture — and Davara, an intelligence built on systems thinking. The brain that found this disconnect, and the discipline to design an intervention that holds.</p></div>
+    </div>
+    <p class="body measure reveal" style="margin-bottom:clamp(30px,4vh,48px);">Our method is a discipline, not a slogan — <strong>See → Map → Move → Make</strong> — run on every problem, including this one. And we change the trajectory the only honest way: in waves, each one real, each one earning the next.</p>
+    <div class="waves reveal">
+      <div class="wave"><div class="wn">WAVE 01</div><h5>Teach the system to see</h5><p>The disconnect persists partly because almost no one is taught to see it. Outlier.Systems makes <strong>systems thinking teachable</strong> — through Semble, through research, through the open study of the great systems of the world — so people stop pushing the low-leverage point and learn where real leverage lives.</p></div>
+      <div class="wave"><div class="wn">WAVE 02</div><h5>Measure what matters</h5><p>What a field measures is what it builds. We build <strong>the data intelligence layer humanity needs the most</strong> — indices like this one, and SystemsBench for machine intelligence — so the disconnect becomes legible, comparable, and impossible to ignore.</p></div>
+      <div class="wave"><div class="wn">WAVE 03</div><h5>Redesign the loop</h5><p>The core intervention. Give the social-impact world the one thing capital has and charity never did — a <strong>reinforcing feedback loop.</strong> This is what Motus.Market is built for.</p></div>
+      <div class="wave"><div class="wn">WAVE 04</div><h5>Move the paradigm</h5><p>The highest leverage point of all: the shared mindset the whole system arises from. A world that coordinates generosity as fluently as it coordinates capital. <strong>Hope as a design constraint we refuse to drop.</strong></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHALLENGE BANNER — exact lines from August's image ===== -->
+<section class="challengebanner" id="motus">
+  <div class="cb-inner">
+    <div class="cb-eyebrow reveal">✦ The Innovation Quest ✦</div>
+    <div class="cb-title reveal d1"><span class="the">THE</span><span class="mm">Motus<span class="mdot">.</span>Market</span></div>
+    <div class="cb-tag reveal d1">A Marketplace For Systems Leverage. <span class="sep">·</span> Where Ideas Earn. <span class="sep">·</span> Where Conviction Compounds.</div>
+
+    <!-- THE MAGICAL MAILBOX: the community deposits their ideas as letters -->
+    <div class="mailbox-stage reveal d2">
+      <div class="mb-aura"></div>
+      <div class="drop-track" id="letterTrack"><!-- letters injected + dropped IN by JS --></div>
+      <div class="mailbox" id="mailbox">
+        <div class="mb-glow"></div>
+        <div class="mb-mouth">
+          <div class="mb-lid" id="mbLid"></div>
+          <div class="mb-opening"></div>
+        </div>
+        <div class="mb-box">
+          <div class="mb-label">MOTUS<span>.MARKET</span></div>
+          <div class="mb-shine"></div>
+        </div>
+        <div class="mb-flag" id="mbFlag"></div>
+        <div class="mb-post"></div>
+        <div class="mb-base"></div>
+      </div>
+      <div class="mb-caption reveal d3">The community is depositing their moves. <span class="gold-t">Add yours.</span></div>
+    </div>
+
+    <div class="cb-questions reveal d3">
+      <p class="cbq-lead">The quest, in two questions —</p>
+      <p class="cbq">How do you design a system that <span class="gold-t">inspires social impact</span> and <span class="gold-t">incentivizes social good</span> — without corrupting the intrinsic values of a community, or being easily gamed?</p>
+      <p class="cbq">How do you design a system that naturally and authentically rewards social good? <span class="cbq-plus">And</span> <em>how do you make it last</em> — how do you get people to <span class="gold-t">MOVE?</span></p>
+    </div>
+
+    <div class="cb-taskline reveal d3"><span class="tk-task">The TASK</span> <span class="tk-arrow">→</span> <span class="tk-solve">Get paid to help solve</span> <span class="tk-mark">//</span><span class="tk-sys">systemic issues</span><span class="tk-mark">//</span></div>
+
+    <div class="cb-route reveal d4"><span class="m">MOTUS</span><span class="rdot">.</span><span class="m">MARKET</span><span class="sl">/</span><span class="mv">MOVE</span></div>
+    <div class="btns reveal d4" style="justify-content:center;">
+      <button class="btn gold cb-enter" onclick="go('move')">Send Your Move →</button>
+      <a class="btn ghost" href="https://Outlier.Systems/#stance" target="_blank">Read the Stance ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section tight" id="method">
+  <div class="inner">
+    <div class="smark reveal">§ 09 — How We Gathered This</div>
+    <h2 class="h-md reveal d1" style="margin-bottom:28px;">Every number, sourced. Every seam, shown.</h2>
+    <div class="body reveal d2" style="max-width:760px;">
+      <p style="margin-bottom:14px;"><strong>Money creation —</strong> Econovis global broad-money series (169 countries, 99% of world GDP): $26.5T (2000) → $129.3T (Q2 2024). World Bank for $111T world GDP. CoinGecko for the $3.9T crypto peak.</p>
+      <p style="margin-bottom:14px;"><strong>Global giving —</strong> GivingTuesday "State of Generosity 2024–25": $2.3T total, $1.5T individual, $905B remittances.</p>
+      <p style="margin-bottom:14px;"><strong>The 2% ceiling —</strong> Giving USA 2025 ($592.5B, 2024) and its 50-year GDP-share series; corroborated by the Chronicle of Philanthropy and the IU Lilly Family School.</p>
+      <p style="margin-bottom:14px;"><strong>Donor collapse —</strong> IU Philanthropy Panel Study: participation 66.2% (2000) → 45.8% (2020); Bank of America Study of Philanthropy (91% → 81% affluent).</p>
+      <p style="margin-bottom:14px;"><strong>The sharpest cut —</strong> Oxfam "Takers Not Makers" (2025): billionaire wealth +$2T in 2024; World Bank: 3.5B in poverty, flat since 1990.</p>
+      <p style="font-size:14px;color:var(--ink-faint);border-top:1px solid var(--line);padding-top:20px;">In the Outlier spirit: this is a directional argument, not a peer-reviewed index. "Money" and "giving" are measured with different instruments at different scopes. We show the seams rather than hide them. The conclusion survives every reasonable adjustment — <strong style="color:var(--ink-dim)">generosity is flat as a share of a pool that is exploding, and its human base is shrinking.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="ctasec">
+  <div class="inner">
+    <h2 class="reveal">We need to <span class="g">change</span> the system.</h2>
+    <p class="reveal d1">Not despair — direction. The disconnect is the invitation. The leverage point is ours to pull, together. Help people get on the same page, and build what comes next.</p>
+    <div class="btns reveal d2"><button class="btn gold" onclick="go('move')">Write the next Motus Model →</button><a class="btn primary" href="https://MotusMoves.US" target="_blank">Move with us ↗</a></div>
+  </div>
+</section>
+
+<section class="statementsec">
+  <div class="inner">
+    <div class="sc4 reveal">Sometimes the strongest move within a system… is the most <span class="h">human</span> one.</div>
+    <div class="byauthor reveal d1">~ <b>August James Domanchuk</b><br>Founder of Outlier.Systems<br><br>requests &amp; prompts → <b>August@MotusMoves.US</b> · <b>August@Outlier.Systems</b></div>
+    <div class="layer reveal d2">"The data intelligence layer humanity needs the most."</div>
+    <div class="davsign reveal d3">~ Davara EI · coming soon · Davara.DEV</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div><h6>The Humanity Index</h6><p class="fmeta">A research prospectus from Outlier.Systems — mapping the velocity of capital against the velocity of generosity, in real, sourced numbers. Built to make a structural disconnect impossible to unsee.</p></div>
+    <div><h6>Sources</h6><a href="https://www.econovis.net/post/global-broad-money-supply-hits-129-3-trillion-in-q2-2024" target="_blank">Econovis — Global Broad Money</a><a href="https://stateofgenerosity.givingtuesday.org/2024" target="_blank">GivingTuesday</a><a href="https://givingusa.org/" target="_blank">Giving USA 2025</a><a href="https://www.oxfam.org/en/press-releases/billionaire-wealth-surges-2-trillion-2024-three-times-faster-year-while-number" target="_blank">Oxfam — Takers Not Makers</a></div>
+    <div><h6>The Ecosystem</h6><a href="https://Outlier.Systems" target="_blank">Outlier.Systems — the brain</a><a href="https://MotusMoves.US" target="_blank">MotusMoves — the heart</a><a onclick="go('move')">Motus.Market / MOVE</a><a href="https://DonellaMeadows.org" target="_blank">Donella Meadows — systems thinking</a></div>
+  </div>
+  <div class="footline"><span>Outlier.Systems · MotusMoves · Chicago · Est. 2026</span><span>Outlier Intelligence As A Service · <a href="https://claude.com/solutions/nonprofits" target="_blank">Coded With Claude Opus 4.8</a> ◆</span></div>
+</footer>
+</div><!-- /page-home -->
+<!-- ================= MOVE PAGE ================= -->
+<div id="page-move">
+  <div class="move-wrap">
+    <header class="move-hero">
+      <div><span class="openbadge">◆ An Open Vision · Yours to Write</span></div>
+      <h1>Write the <span class="g">model</span> that changes the <span class="h">game</span>.</h1>
+      <p class="lede">The world is making more and more money — but at what cost? We found the leverage point: a market where <em>impact compounds.</em> We have not finished designing it. <em>That is the invitation.</em></p>
+      <div class="stockmeter">
+        <div class="sm-top"><div class="sm-label"><span class="sm-dot" id="smDot"></span> <span id="smName">THE SEA OF EXTRACTIVE CAPITAL</span></div><div id="smPct">100%</div></div>
+        <div class="sm-bar"><div class="sm-fill" id="smFill"></div></div>
+        <div class="sm-cap" id="smCap">A stock and flow, like the iceberg beneath the surface. Sit in silence and the red sea rises. Start writing your model — and watch it drain away.</div>
+      </div>
+    </header>
+
+    <section class="move-section">
+      <div class="inner">
+        <div class="smark center reveal" style="justify-content:center;">Before you begin · Context for model designers</div>
+        <div class="hints">
+          <div class="hintcard reveal">
+            <div class="ht">Start here · The foundation</div>
+            <h4>Think in systems first.</h4>
+            <p>Every Motus Model is a systems-design problem. Before you write, it helps to think in loops, stocks, flows, and leverage points — the language of the late <strong style="color:#fff">Donella Meadows</strong>, the systems thinker this whole ecosystem is built on. Her work is the clearest doorway into seeing <em>where</em> a system can actually be moved.</p>
+            <a class="hlink" href="https://DonellaMeadows.org" target="_blank">Intro to systems thinking ↗</a>
+            <a class="hlink alt" href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/" target="_blank">Leverage Points ↗</a>
+            <a class="hlink" href="https://Semble.CC/LEARN" target="_blank" style="color:var(--human-bright);border-color:var(--human);">Learn with Semble ↗</a>
+          </div>
+          <div class="levcard reveal d1" id="levCard">
+            <div class="ht">✦ The hint · Twelve places to intervene</div>
+            <div class="lev-sub">Donella Meadows' leverage points — ranked from the weakest places to push to the most powerful. The deeper you go, the more the whole system moves.</div>
+            <ul class="levlist2">
+              <li><span class="ln">12–10</span><span class="lt">Numbers, buffers, structure — <b>where everyone pushes, least changes</b></span></li>
+              <li><span class="ln">09–07</span><span class="lt">Delays &amp; feedback loops — the strength of what resists or amplifies</span></li>
+              <li><span class="ln">06</span><span class="lt">Information flows — <b>add a missing loop, the system rewires itself</b></span></li>
+              <li><span class="ln">05</span><span class="lt">Rules — incentives, punishments, the rules of the game</span></li>
+              <li><span class="ln">04</span><span class="lt">Self-organization — the power to evolve its own structure</span></li>
+              <li><span class="ln">03</span><span class="lt">Goals — what the system is truly optimizing for</span></li>
+              <li><span class="ln">02–01</span><span class="lt">Paradigm — <b>the mindset the system arises from. The highest leverage.</b></span></li>
+            </ul>
+            <a class="lev-learn" href="https://Semble.CC/LEARN" target="_blank">Learn systems thinking with Semble ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="move-section">
+      <div class="inner">
+        <div class="smark center reveal" style="justify-content:center;">The Challenge</div>
+        <h2 class="h-lg reveal d1" style="text-align:center;max-width:16ch;margin:0 auto 20px;text-shadow:0 2px 30px rgba(0,0,0,.5);">What is a Motus Model?</h2>
+        <p class="body reveal d2" style="text-align:center;max-width:680px;margin:0 auto clamp(30px,4vh,50px);text-shadow:0 2px 20px rgba(0,0,0,.5);">A <span class="gold-b">Motus Model</span> is your design for the mechanism at the heart of Motus.Market — a way to make impact <strong>compound</strong> instead of evaporate. An incentive structure, a reputation system, a funding protocol, a coordination ritual. It only has to do one thing: <strong>give generosity a reinforcing loop.</strong></p>
+        <div class="crit reveal">
+          <div class="c"><div class="num">01</div><h5>It must compound</h5><p>Contribution should build something that lasts — reputation, standing, momentum — instead of leaving and never returning.</p></div>
+          <div class="c"><div class="num">02</div><h5>It must include</h5><p>The crisis isn't too few dollars — it's 20 million missing people. Design for the grassroots, not just the wealthy few.</p></div>
+          <div class="c"><div class="num">03</div><h5>It must be human</h5><p>People should feel seen, not processed. Belonging is the mechanism. Dignity is a default, not a feature.</p></div>
+          <div class="c"><div class="num">04</div><h5>It must resist gaming</h5><p>Reward authentic social good without corrupting the intrinsic values of the community. Hard to fake. Built to last.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="move-section">
+      <div class="inner narrow" style="max-width:760px;margin:0 auto;">
+        <div class="formcard" id="formCard">
+          <div id="formInner">
+            <div class="fhead"><h3>Submit your Motus Model</h3><p>Take your time. This is a real invitation, not a contact form.</p></div>
+            <div class="fgrid">
+              <div class="field"><label>Your name <span class="req">*</span></label><input id="f_name" type="text" placeholder="What should we call you?" maxlength="80"></div>
+              <div class="field"><label>Your email <span class="req">*</span></label><div class="hint">So we can reach you if your model moves us.</div><input id="f_email" type="email" placeholder="you@example.com" maxlength="120"></div>
+            </div>
+            <div class="field"><label>Name your Motus Model <span class="req">*</span></label><div class="hint">Give the idea a name worth rallying behind.</div><input id="f_title" type="text" placeholder="e.g. The Gratitude Ledger · Compounding Care · Waves of Worth…" maxlength="100"></div>
+            <div class="field"><label>In one sentence — what is it? <span class="req">*</span></label><div class="hint">The clearest, sharpest version of the idea.</div><input id="f_one" type="text" placeholder="A mechanism that…" maxlength="200"><div class="counter"><span id="c_one">0</span> / 200</div></div>
+            <div class="field"><label>How does it make impact <em>compound</em>? <span class="req">*</span></label><div class="hint">This is the heart of it. Where is the reinforcing loop? What grows, for whom, with every contribution? <span style="color:var(--human)">The more you write, the more the red sea drains.</span></div><textarea id="f_loop" placeholder="Describe the loop. What accumulates? What feeds back? Why won't it leak the way charity does today?" maxlength="1500"></textarea><div class="counter"><span id="c_loop">0</span> / 1500</div></div>
+            <div class="field"><label>Which leverage point does it pull?</label><div class="hint">After Donella Meadows. Tap any that apply — or none.</div><div class="chips" id="levRow"></div></div>
+            <div class="field"><label>The fuller vision <span style="color:var(--ink-faint);font-weight:400">(optional)</span></label><div class="hint">The story, the mechanics, the dream, the doubts. Let it stay liquid.</div><textarea id="f_full" placeholder="Take the space you need…" maxlength="4000"></textarea><div class="counter"><span id="c_full">0</span> / 4000</div></div>
+            <button class="submit" id="submitBtn">Send it into the world →</button>
+            <p class="formnote">Submissions are reviewed by August directly and shared openly with the MotusMoves community. Prefer email? <a href="mailto:August@Outlier.Systems?subject=Motus%20Model%20Submission">August@Outlier.Systems</a></p>
+          </div>
+          <div class="success" id="successPane">
+            <div class="mark">✦</div>
+            <h3>The water runs clear.</h3>
+            <p>You moved when most people only watch. The red drained, the green renewed, and now it runs crystal-blue — clarity, life, healing. Your model is part of that now.</p>
+            <p class="echo" id="echoLine"></p>
+            <p>August reads these personally. If your model moves us, you'll hear from him directly.</p>
+            <div class="btns"><a class="btn gold" id="emailCopy" href="#">Also email it to August →</a><button class="btn ghost" onclick="go('home')">Back to the thesis</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="move-section recent">
+      <div class="inner">
+        <div class="smark center reveal" style="justify-content:center;">◆ Models the community has written</div>
+        <div class="rgrid" id="recentList"><p class="rempty">No models yet. Be the first to write one.</p></div>
+        <p class="shared-note">Shared openly with everyone who visits this page — that's the point.</p>
+      </div>
+    </section>
+
+    <section class="move-section" style="padding-top:clamp(20px,3vh,40px);">
+      <div class="inner narrow" style="max-width:760px;margin:0 auto;">
+        <div class="dashcard reveal">
+          <div class="dash-badge">◈ Support The Movement · $DASH</div>
+          <h4>Ready To Move?</h4>
+          <p>Wish to support the result of this large-scale worldwide innovation quest? Send a <strong>Dash EVO friend request</strong> to <span class="dash-handle">August.DASH</span> and help build this movement — and add to the Motus.Market prize pool. Send some <strong>$DASH</strong> and let's get this moving!</p>
+          <div class="dash-handlebox"><span class="dash-k">Dash EVO Username</span><span class="dash-v">August.DASH</span></div>
+          <div class="dash-links">
+            <a href="https://Dash.org" target="_blank">Get $DASH ↗</a>
+            <a href="https://DashCentral.org" target="_blank">DashCentral ↗</a>
+            <a href="https://Outlier.Systems/Dash" target="_blank">Outlier.Systems/Dash ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="move-statement">
+      <div class="inner">
+        <div class="sc4 reveal">Sometimes the strongest move within a system… is the most <span class="h">human</span> one.</div>
+        <div class="byauthor reveal d1">~ <b>August James Domanchuk</b><br>Founder of Outlier.Systems<br><br>requests &amp; prompts → <b>August@MotusMoves.US</b> · <b>August@Outlier.Systems</b></div>
+        <div class="layer reveal d2">"The data intelligence layer humanity needs the most."</div>
+        <div class="davsign reveal d3">~ Davara EI · coming soon · Davara.DEV</div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-grid" style="grid-template-columns:1fr;text-align:center;">
+        <div><h6>Motus.Market / MOVE</h6><p class="fmeta" style="margin:0 auto;">The marketplace for systems leverage. Where ideas earn. Where conviction compounds. An open vision — yours to write.</p></div>
+      </div>
+      <div class="footline move-foot-glow" id="moveFootGlow" style="justify-content:center;text-align:center;flex-direction:column;gap:12px;font-size:15px;"><span>Motus.Market · Outlier.Systems · MotusMoves · Chicago · Est. 2026 · It's time to dance ◆</span><span class="claude-credit" id="claudeCredit" role="button" tabindex="0"><span class="cc-star">✦</span>Coded With Claude Opus 4.8</span></div>
+    </footer>
+  </div>
+</div><!-- /page-move -->
+
+<div id="brainstorm"><div class="bs-card"><div class="bs-eye">◇ a quiet thought</div><div class="bs1">Maybe Blockchain Is Actually The <b>Strongest</b> Solution…</div><div class="bs2">How Would You Build The Difference?</div></div></div>
+<script>
+/* ============ ROUTER ============ */
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function go(page){
+  const home=document.getElementById('page-home'),move=document.getElementById('page-move');
+  if(page==='move'){
+    home.style.display='none';move.style.display='block';
+    document.body.classList.add('move-active');
+    document.getElementById('navbrand').innerHTML='Motus.Market <span class="slash">/ MOVE</span>';
+    document.getElementById('navdot').classList.add('gold');
+    location.hash='move';window.scrollTo(0,0);initMove();
+  }else{
+    move.style.display='none';home.style.display='block';
+    document.body.classList.remove('move-active');
+    document.getElementById('navbrand').innerHTML='Outlier.Systems <span class="slash">/</span> <span class="research">research</span>';
+    document.getElementById('navdot').classList.remove('gold');
+    location.hash='';window.scrollTo(0,0);teardownMove();
+  }
+  reobserve();
+}
+addEventListener('DOMContentLoaded',()=>{if(location.hash==='#move')go('move');});
+
+/* ============ REVEAL ============ */
+let io;
+function reobserve(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+    if(el.closest('#page-move')&&!document.body.classList.contains('move-active'))return;
+    if(el.closest('#page-home')&&document.body.classList.contains('move-active'))return;
+    io.observe(el);
+  });
+}
+reobserve();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+/* ============ THE MAGICAL MAILBOX — letters are deposited IN, one at a time ============ */
+const MAIL=[
+  {from:'A move from the community',tx:'Move And Make A Difference'},
+  {from:'On what matters',tx:'Move On What Matters'},
+  {from:'Together',tx:'Move Together'},
+  {from:'The reward',tx:'Earn $MOTUS For Creating Real-World Systemic Change'},
+  {from:'The promise',tx:'Make Money Making A Difference'},
+  {from:'Where ideas earn',tx:'Where Ideas Earn. Where Conviction Compounds.'},
+  {from:'The direction',tx:'Where Markets Move In The Right Direction — And For The Right Reasons.'},
+  {from:'A marketplace',tx:'A Marketplace For Systems Leverage.'},
+  {from:'Submit yours',tx:'Submit And Send Your Ideas And Solutions →'}
+];
+(function mailbox(){
+  const track=document.getElementById('letterTrack');if(!track)return;
+  const lid=document.getElementById('mbLid'),flag=document.getElementById('mbFlag');
+  let i=0,timer=null,started=false;
+  function deposit(){
+    const d=MAIL[i%MAIL.length];i++;
+    const el=document.createElement('div');el.className='letter';
+    el.innerHTML='<div class="letter-card"><div class="lc-from">✉ '+d.from+'</div><div class="lc-tx">'+d.tx+'</div></div>';
+    track.appendChild(el);requestAnimationFrame(()=>el.classList.add('deposit'));
+    // the lid opens as the letter approaches the slot (~3.4s into the 6.2s fall), then closes
+    setTimeout(()=>{if(lid)lid.classList.add('open');},3000);
+    setTimeout(()=>{if(lid)lid.classList.remove('open');if(flag)flag.classList.add('up');},4400);
+    setTimeout(()=>{if(flag)flag.classList.remove('up');},6400); // flag salutes, then rests
+    setTimeout(()=>el.remove(),6400);
+  }
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&!started){started=true;deposit();timer=setInterval(deposit,7600);} // slow, thoughtful cadence
+    else if(!e.isIntersecting&&started){started=false;if(timer)clearInterval(timer);}
+  }),{threshold:.2});
+  obs.observe(document.querySelector('.mailbox-stage'));
+})();
+
+/* ============ CHARTS ============ */
+const NS="http://www.w3.org/2000/svg";
+function E(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function cssv(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+const CAP=cssv('--capital'),CAPB=cssv('--capital-bright'),HUM=cssv('--human'),GOLD=cssv('--gold'),LINE=cssv('--line'),DIM=cssv('--ink-faint'),DEEP=cssv('--capital-deep');
+
+(function(){const total=129.3,give=2.3;const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){requestAnimationFrame(()=>{document.getElementById('redBar').style.width='100%';document.getElementById('greenBar').style.width=Math.max(give/total*100,2.6)+'%';});let s=0;const iv=setInterval(()=>{s+=2;if(s>=100){s=100;clearInterval(iv);}document.getElementById('redLbl').textContent='+ '+((total-26.5)*s/100).toFixed(0)+'T since 2000';document.getElementById('greenLbl').textContent='1.9% of all money';},20);obs.disconnect();}}),{threshold:.4});obs.observe(document.querySelector('.scalebar'));})();
+
+(function(){const data=[[2000,26.5],[2004,38],[2008,55],[2012,72],[2016,90],[2020,110],[2022,126],[2024,129.3]];const W=900,H=380,pad={l:54,r:30,t:24,b:40};const svg=E('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'});const xmin=2000,xmax=2024,ymax=140;const X=v=>pad.l+(v-xmin)/(xmax-xmin)*(W-pad.l-pad.r);const Y=v=>H-pad.b-(v/ymax)*(H-pad.t-pad.b);[0,35,70,105,140].forEach(g=>{svg.appendChild(E('line',{x1:pad.l,x2:W-pad.r,y1:Y(g),y2:Y(g),class:'grid-l'}));svg.appendChild(E('text',{x:pad.l-10,y:Y(g)+4,'text-anchor':'end',class:'axis-l'})).textContent='$'+g+'T';});[2000,2008,2016,2024].forEach(yr=>svg.appendChild(E('text',{x:X(yr),y:H-14,'text-anchor':'middle',class:'axis-l'})).textContent=yr);const defs=E('defs',{});const ag=E('linearGradient',{id:'fa',x1:'0',y1:'0',x2:'0',y2:'1'});ag.appendChild(E('stop',{offset:'0','stop-color':CAP,'stop-opacity':'.5'}));ag.appendChild(E('stop',{offset:'1','stop-color':CAP,'stop-opacity':'0'}));defs.appendChild(ag);const lg=E('linearGradient',{id:'fl',x1:'0',x2:'1'});lg.appendChild(E('stop',{offset:'0','stop-color':DEEP}));lg.appendChild(E('stop',{offset:'1','stop-color':CAPB}));defs.appendChild(lg);svg.appendChild(defs);let dp='M '+X(data[0][0])+' '+Y(data[0][1])+' '+data.slice(1).map(d=>'L '+X(d[0])+' '+Y(d[1])).join(' ');const area=E('path',{d:dp+' L '+X(2024)+' '+Y(0)+' L '+X(2000)+' '+Y(0)+' Z',fill:'url(#fa)',opacity:'0'});svg.appendChild(area);const line=E('path',{d:dp,fill:'none',stroke:'url(#fl)','stroke-width':'4','stroke-linecap':'round','stroke-linejoin':'round',filter:'drop-shadow(0 0 10px '+CAP+')'});svg.appendChild(line);line.style.strokeDasharray=900;line.style.strokeDashoffset=900;data.forEach(d=>svg.appendChild(E('circle',{cx:X(d[0]),cy:Y(d[1]),r:'4',fill:CAPB})));svg.appendChild(E('text',{x:X(2024)-4,y:Y(129.3)-14,'text-anchor':'end',fill:'#fff','font-family':'Sora','font-size':'15','font-weight':'800'})).textContent='$129.3T';document.getElementById('chartFlood').appendChild(svg);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){line.style.transition='stroke-dashoffset 2.1s cubic-bezier(.3,.1,.2,1)';line.style.strokeDashoffset=0;area.style.transition='opacity 1.6s ease .5s';area.style.opacity='1';o.disconnect();}}),{threshold:.3});o.observe(svg);})();
+
+(function(){const yrs=[2000,2004,2008,2012,2016,2020,2024];const money=[100,143,208,272,340,415,488];const give=[100,103,99,101,104,101,99];const W=900,H=420,pad={l:48,r:32,t:26,b:40};const svg=E('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'});const xmin=2000,xmax=2024,ymin=70,ymax=510;const X=v=>pad.l+(v-xmin)/(xmax-xmin)*(W-pad.l-pad.r);const Y=v=>H-pad.b-(v-ymin)/(ymax-ymin)*(H-pad.t-pad.b);[100,200,300,400,500].forEach(g=>{svg.appendChild(E('line',{x1:pad.l,x2:W-pad.r,y1:Y(g),y2:Y(g),class:'grid-l'}));svg.appendChild(E('text',{x:pad.l-8,y:Y(g)+4,'text-anchor':'end',class:'axis-l'})).textContent=g;});yrs.forEach(yr=>svg.appendChild(E('text',{x:X(yr),y:H-14,'text-anchor':'middle',class:'axis-l'})).textContent=yr);const defs=E('defs',{});const gg=E('linearGradient',{id:'gapg',x1:'0',y1:'0',x2:'0',y2:'1'});gg.appendChild(E('stop',{offset:'0','stop-color':CAP,'stop-opacity':'.22'}));gg.appendChild(E('stop',{offset:'1','stop-color':CAP,'stop-opacity':'.02'}));defs.appendChild(gg);svg.appendChild(defs);let gapPath='M '+X(yrs[0])+' '+Y(money[0])+' '+money.slice(1).map((v,i)=>'L '+X(yrs[i+1])+' '+Y(v)).join(' ')+' L '+X(yrs[yrs.length-1])+' '+Y(give[give.length-1])+' '+give.slice(0,-1).reverse().map((v,i)=>'L '+X(yrs[yrs.length-2-i])+' '+Y(v)).join(' ')+' Z';const gapEl=E('path',{d:gapPath,fill:'url(#gapg)',opacity:'0'});svg.appendChild(gapEl);function path(arr){return 'M '+X(yrs[0])+' '+Y(arr[0])+' '+arr.slice(1).map((v,i)=>'L '+X(yrs[i+1])+' '+Y(v)).join(' ');}const ml=E('path',{d:path(money),fill:'none',stroke:CAP,'stroke-width':'4','stroke-linejoin':'round',filter:'drop-shadow(0 0 8px '+CAP+')'});const gl=E('path',{d:path(give),fill:'none',stroke:HUM,'stroke-width':'4','stroke-linejoin':'round',filter:'drop-shadow(0 0 8px '+HUM+')'});[ml,gl].forEach(p=>{p.style.strokeDasharray=920;p.style.strokeDashoffset=920;svg.appendChild(p);});money.forEach((v,i)=>svg.appendChild(E('circle',{cx:X(yrs[i]),cy:Y(v),r:'3.5',fill:CAP})));give.forEach((v,i)=>svg.appendChild(E('circle',{cx:X(yrs[i]),cy:Y(v),r:'3.5',fill:HUM})));svg.appendChild(E('text',{x:X(2024)-4,y:Y(488)+2,'text-anchor':'end',fill:CAP,'font-family':'Sora','font-size':'15','font-weight':'800'})).textContent='×4.9';svg.appendChild(E('text',{x:X(2024)-4,y:Y(99)+22,'text-anchor':'end',fill:HUM,'font-family':'Sora','font-size':'15','font-weight':'800'})).textContent='flat';document.getElementById('chartScissor').appendChild(svg);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[ml,gl].forEach(p=>{p.style.transition='stroke-dashoffset 2.3s cubic-bezier(.3,.1,.2,1)';p.style.strokeDashoffset=0;});gapEl.style.transition='opacity 1.4s ease 1s';gapEl.style.opacity='1';o.disconnect();}}),{threshold:.3});o.observe(svg);})();
+
+(function(){const data=[[2000,66.2],[2008,65],[2014,55],[2018,49.6],[2020,45.8]];const W=900,H=380,pad={l:48,r:30,t:26,b:42};const svg=E('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'});const ymax=70;const bw=(W-pad.l-pad.r)/data.length*0.46;const X=i=>pad.l+(i+0.5)*((W-pad.l-pad.r)/data.length);const Y=v=>H-pad.b-(v/ymax)*(H-pad.t-pad.b);[0,20,40,60].forEach(g=>{svg.appendChild(E('line',{x1:pad.l,x2:W-pad.r,y1:Y(g),y2:Y(g),class:'grid-l'}));svg.appendChild(E('text',{x:pad.l-8,y:Y(g)+4,'text-anchor':'end',class:'axis-l'})).textContent=g+'%';});data.forEach((d,i)=>{const h=(d[1]/ymax)*(H-pad.t-pad.b);const col=i===0?HUM:(i>=3?CAP:GOLD);const r=E('rect',{x:X(i)-bw/2,y:Y(0),width:bw,height:0,rx:6,fill:col,opacity:'.94',filter:'drop-shadow(0 0 12px '+col+'88)'});svg.appendChild(r);svg.appendChild(E('text',{x:X(i),y:Y(d[1])-12,'text-anchor':'middle',fill:'#fff','font-family':'Sora','font-size':'15','font-weight':'800'})).textContent=d[1]+'%';svg.appendChild(E('text',{x:X(i),y:H-14,'text-anchor':'middle',class:'axis-l'})).textContent=d[0];const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{r.style.transition='height .9s cubic-bezier(.3,.1,.2,1),y .9s cubic-bezier(.3,.1,.2,1)';r.setAttribute('height',h);r.setAttribute('y',Y(d[1]));},i*130);o.disconnect();}}),{threshold:.3});o.observe(svg);});document.getElementById('chartDonors').appendChild(svg);})();
+
+(function(){const W=440,H=300;const svg=E('svg',{viewBox:'0 0 '+W+' '+H,preserveAspectRatio:'xMidYMid meet'});const cx=W/2,cy=230,R=165;function pt(a){return [cx+R*Math.cos(a),cy+R*Math.sin(a)];}function arc(a0,a1){const p0=pt(a0),p1=pt(a1);const large=(a1-a0)>Math.PI?1:0;return 'M '+p0[0]+' '+p0[1]+' A '+R+' '+R+' 0 '+large+' 1 '+p1[0]+' '+p1[1];}svg.appendChild(E('path',{d:arc(Math.PI,2*Math.PI),fill:'none',stroke:LINE,'stroke-width':'18','stroke-linecap':'round'}));const val=29;const ang1=Math.PI+(val/100)*Math.PI;const defs=E('defs',{});const g=E('linearGradient',{id:'gg',x1:'0',x2:'1'});g.appendChild(E('stop',{offset:'0','stop-color':CAP}));g.appendChild(E('stop',{offset:'1','stop-color':GOLD}));defs.appendChild(g);svg.appendChild(defs);const vArc=E('path',{d:arc(Math.PI,ang1),fill:'none',stroke:'url(#gg)','stroke-width':'18','stroke-linecap':'round',filter:'drop-shadow(0 0 14px '+CAP+'aa)'});svg.appendChild(vArc);svg.appendChild(E('text',{x:cx-R,y:cy+30,'text-anchor':'middle',class:'axis-l'})).textContent='0';svg.appendChild(E('text',{x:cx+R,y:cy+30,'text-anchor':'middle',class:'axis-l'})).textContent='100';svg.appendChild(E('text',{x:cx,y:cy-R-6,'text-anchor':'middle',class:'axis-l'})).textContent='perfectly coupled = 100';const num=E('text',{x:cx,y:cy-28,'text-anchor':'middle',fill:'#fff','font-family':'Sora','font-size':'72','font-weight':'800'});num.textContent='0';svg.appendChild(num);svg.appendChild(E('text',{x:cx,y:cy+4,'text-anchor':'middle',fill:DIM,'font-family':'IBM Plex Mono','font-size':'12',style:'letter-spacing:.16em'})).textContent='HUMANITY INDEX';document.getElementById('gauge').appendChild(svg);const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const L=vArc.getTotalLength();vArc.style.strokeDasharray=L;vArc.style.strokeDashoffset=L;requestAnimationFrame(()=>{vArc.style.transition='stroke-dashoffset 2s cubic-bezier(.3,.1,.2,1)';vArc.style.strokeDashoffset=0;});let s=0;const iv=setInterval(()=>{s++;if(s>=val){s=val;clearInterval(iv);}num.textContent=s;},40);o.disconnect();}}),{threshold:.4});o.observe(svg);})();
+
+/* ============ WATER ENGINE ============ */
+const Water=(function(){
+  const cv=document.getElementById('waterCanvas'),ctx=cv.getContext('2d');
+  let W,H,DPR,running=false,raf;
+  function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+  addEventListener('resize',()=>{if(running)resize();});
+  // friendlier, fuller green; cyan kept crystal; blue is a true mid-stage between
+  const PAL={
+    red:{top:[255,76,58],mid:[188,28,18],deep:[52,8,5],spec:[255,150,135]},
+    green:{top:[52,224,120],mid:[20,150,86],deep:[6,66,40],spec:[150,255,200]},
+    blue:{top:[64,170,255],mid:[28,110,210],deep:[8,52,110],spec:[170,220,255]},
+    cyan:{top:[150,242,255],mid:[58,196,248],deep:[12,96,150],spec:[230,253,255]}
+  };
+  const BASE=0.75;
+  let cur,targetPal,level,targetLevel,waveBoost,t,sparkle;
+  let under,underLevel,underTargetLevel,underActive,underPal;
+  let calm=0;            // 0 = angry, 1 = serene. starts angry, settles as they write
+  let evaporate=0;       // 0..1 fade-out of the whole sea on submit
+  const waves=[{amp:18,len:0.85,sp:0.45,ph:0},{amp:12,len:1.5,sp:-0.8,ph:1.1},{amp:7,len:2.7,sp:1.25,ph:3.0},{amp:30,len:0.42,sp:0.28,ph:2.1}];
+  let parts=[],spk=[];
+  function rgb(a){return 'rgb('+(a[0]|0)+','+(a[1]|0)+','+(a[2]|0)+')';}
+  function rgba(a,al){return 'rgba('+(a[0]|0)+','+(a[1]|0)+','+(a[2]|0)+','+al+')';}
+  function approach(c,tg,k){for(let i=0;i<3;i++)c[i]+=(tg[i]-c[i])*k;}
+  function reset(){
+    cur={top:[...PAL.red.top],mid:[...PAL.red.mid],deep:[...PAL.red.deep],spec:[...PAL.red.spec]};
+    targetPal='red';level=BASE;targetLevel=BASE;waveBoost=0;t=0;sparkle=0;calm=0;evaporate=0;
+    under={top:[...PAL.green.top],mid:[...PAL.green.mid],deep:[...PAL.green.deep],spec:[...PAL.green.spec]};underPal='green';
+    underLevel=0;underTargetLevel=0;underActive=false;
+    parts=[];for(let i=0;i<90;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+0.5,drift:Math.random()*6.28,sp:Math.random()*0.01+0.003});
+    spk=[];for(let i=0;i<110;i++)spk.push({x:Math.random(),y:Math.random(),ph:Math.random()*6.28,sp:Math.random()*0.05+0.02,r:Math.random()*2.0+0.6});
+  }
+  function drawBody(colors,lvl,fade){
+    // calm reduces amplitude & speed; angry (calm~0) is violent
+    const ampF=1.7-calm*1.15, spdMul=1.5-calm*0.9;
+    const surfaceY=H*(1-lvl);const step=6*DPR;
+    function surf(x){let y=surfaceY;for(const w of waves){y+=Math.sin(x/W*6.28/w.len+t*w.sp*spdMul+w.ph)*(w.amp*ampF+waveBoost)*DPR;}return y;}
+    ctx.save();ctx.globalAlpha=fade;
+    const g=ctx.createLinearGradient(0,Math.max(surfaceY-50,0),0,H);g.addColorStop(0,rgb(colors.top));g.addColorStop(0.5,rgb(colors.mid));g.addColorStop(1,rgb(colors.deep));
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,H+2);for(let x=0;x<=W;x+=step){const y=surf(x);x===0?ctx.lineTo(0,y):ctx.lineTo(x,y);}ctx.lineTo(W,H+2);ctx.closePath();ctx.fill();
+    const gg=ctx.createLinearGradient(0,surfaceY-150*DPR,0,surfaceY+30*DPR);gg.addColorStop(0,rgba(colors.top,0));gg.addColorStop(1,rgba(colors.top,0.26));ctx.fillStyle=gg;ctx.fillRect(0,Math.max(surfaceY-150*DPR,0),W,180*DPR);
+    ctx.strokeStyle=rgba(colors.spec,0.45);ctx.lineWidth=2*DPR;ctx.beginPath();for(let x=0;x<=W;x+=step){const y=surf(x);x===0?ctx.moveTo(0,y):ctx.lineTo(x,y);}ctx.stroke();
+    ctx.restore();
+    return surfaceY;
+  }
+  function frame(){
+    t+=0.016;level+=(targetLevel-level)*0.045;waveBoost*=0.96;
+    if(underActive)underLevel+=(underTargetLevel-underLevel)*0.05;
+    const wantSpark=(targetPal==='cyan'||underPal==='cyan')?1:0;sparkle+=(wantSpark-sparkle)*0.04;
+    const P=PAL[targetPal];approach(cur.top,P.top,0.04);approach(cur.mid,P.mid,0.04);approach(cur.deep,P.deep,0.04);approach(cur.spec,P.spec,0.04);
+    const UP=PAL[underPal];approach(under.top,UP.top,0.04);approach(under.mid,UP.mid,0.04);approach(under.deep,UP.deep,0.04);approach(under.spec,UP.spec,0.04);
+    ctx.clearRect(0,0,W,H);
+    const fade=1-evaporate;
+    let renewSurfY=H;
+    if(underActive&&underLevel>0.01)renewSurfY=drawBody(under,underLevel,fade);
+    let surfaceY=H;
+    if(level>0.005)surfaceY=drawBody(cur,level,fade);
+    const domSurf=(underActive&&underLevel>level)?renewSurfY:surfaceY;const domSpec=(underActive&&underLevel>level)?under.spec:cur.spec;
+    if(fade>0.02){
+      for(const p of parts){const py=domSurf+(H-domSurf)*p.y;if(py<domSurf+3)continue;p.drift+=p.sp;const px=(((p.x+t*0.004)%1)+1)%1*W+Math.sin(p.drift)*4*DPR;ctx.fillStyle=rgba(domSpec,0.22*fade);ctx.beginPath();ctx.arc(px,py,p.r*DPR,0,6.28);ctx.fill();}
+    }
+    // SPARKLE — crystal glints; intensifies during evaporation for the mystical finish
+    const spkAmt=Math.max(sparkle,evaporate);
+    if(spkAmt>0.02){
+      const topSurf=evaporate>0.3?0:Math.min(domSurf,(underActive?renewSurfY:surfaceY));
+      for(const s of spk){s.ph+=s.sp;const tw=(Math.sin(s.ph)*0.5+0.5);const py=topSurf+(H-topSurf)*s.y;const px=s.x*W;const a=(0.9*tw)*spkAmt*(evaporate>0.3?(1-evaporate*0.4):1);ctx.fillStyle=rgba([225,250,255],a);ctx.beginPath();ctx.arc(px,py,s.r*DPR*(0.5+tw*1.3),0,6.28);ctx.fill();}
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  return {
+    start(){if(running)return;running=true;resize();reset();frame();},
+    stop(){running=false;if(raf)cancelAnimationFrame(raf);},
+    // p=1 drains red ALL the way to nothing
+    drainTo(p){targetLevel=BASE-(BASE-0)*p;if(targetLevel<0.01)targetLevel=0;},
+    setCalm(c){calm=Math.max(0,Math.min(1,c));},   // 0 angry -> 1 serene
+    rise(amt){targetLevel=Math.min(1,targetLevel+amt);},
+    base(){targetLevel=BASE;},
+    swell(){waveBoost+=8;if(waveBoost>44)waveBoost=44;},
+    // renewal rises; colour journey driven separately
+    greenRise(){underPal='green';under={top:[...PAL.green.top],mid:[...PAL.green.mid],deep:[...PAL.green.deep],spec:[...PAL.green.spec]};underActive=true;underTargetLevel=Math.max(underTargetLevel,0.4);targetLevel=0;},
+    renewTo(lvl){underActive=true;underTargetLevel=Math.max(0.06,lvl);targetLevel=0;},
+    renewPal(name){underPal=name;},          // 'green' | 'blue' | 'cyan'
+    overflow(){underActive=true;underTargetLevel=1.25;targetLevel=0;underPal='cyan';},  // sea swells ABOVE the screen
+    evaporateOut(ms){const start=performance.now();const dur=ms||2600;(function ev(now){evaporate=Math.min(1,(now-start)/dur);if(evaporate<1)requestAnimationFrame(ev);})(performance.now());},
+    getLevel(){return level;}
+  };
+})();
+
+/* ============ FLOATING GUIDANCE CARDS (gentle tips, never hidden) ============ */
+const FLOATS=[
+  {t:'Move And Make A Difference',c:'gold',i:'◆'},
+  {t:'Where Ideas Earn. Where Conviction Compounds.',c:'teal',i:'✶'},
+  {t:'Tip — find the loop. What grows with every contribution?',c:'teal',i:'↻'},
+  {t:'Move On What Matters',c:'gold',i:'◆'},
+  {t:'The highest leverage is the paradigm — the mindset itself.',c:'blue',i:'✦'},
+  {t:'Earn $MOTUS For Creating Real World Systemic Change',c:'gold',i:'＄'},
+  {t:'Tip — design for the 20 million missing givers, not the few.',c:'teal',i:'♡'},
+  {t:'Move In The Right Direction, For The Right Reasons',c:'blue',i:'➤'},
+  {t:'Make Money Making A Difference',c:'gold',i:'＄'},
+  {t:'Tip — a rule or incentive can rewire the whole system.',c:'teal',i:'⚖'},
+  {t:'Move Together',c:'gold',i:'◆'},
+  {t:'A Marketplace For Systems Leverage',c:'blue',i:'✦'}
+];
+let floatIdx=0;
+function spawnFloat(){
+  const layer=document.getElementById('floatLayer');if(!layer)return;
+  if(layer.children.length>=2)return; // gentle — never crowd the screen
+  const d=FLOATS[floatIdx%FLOATS.length];floatIdx++;
+  const el=document.createElement('div');el.className='floatcard '+d.c;
+  el.innerHTML='<span class="fc-ico">'+d.i+'</span><span class="fc-tx">'+d.t+'</span>';
+  layer.appendChild(el);requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>el.remove(),7400);
+}
+
+/* ============ MOVE PAGE LOGIC ============ */
+let moveInit=false,idleTimer=null,brainShown=false,riseTimer=null,floatTimer=null,curProgress=0,lastInputAt=0,greenTriggered=false;
+function setStock(p){
+  curProgress=p;
+  const pct=Math.max(0,Math.round((1-p)*100));
+  document.getElementById('smFill').style.width=pct+'%';
+  document.getElementById('smPct').textContent=pct+'%';
+  Water.drainTo(p);
+  // ANGRY -> CALM: the sea thrashes at the start and settles as the model is refined
+  Water.setCalm(Math.min(1,p*1.15));
+  // RENEWAL rises as the red drains, and journeys green -> blue -> cyan on the way up
+  if(p>=0.32){
+    if(!greenTriggered){
+      greenTriggered=true;
+      document.getElementById('smDot').style.background='var(--human)';
+      document.getElementById('smName').textContent='RENEWAL · RISING';
+      document.getElementById('smFill').style.background='linear-gradient(90deg,var(--human-deep),var(--human))';
+      document.getElementById('smCap').textContent='You moved it. The extraction recedes — and something alive rises in its place. Keep going.';
+    }
+    // map drain progress (0.32..1) -> renewal fill (0.18..0.92) and colour stage
+    const rp=(p-0.32)/0.68;
+    Water.renewTo(0.18+rp*0.74);
+    if(rp<0.45){Water.renewPal('green');}
+    else if(rp<0.8){Water.renewPal('blue');document.getElementById('smDot').style.background='var(--blue)';document.getElementById('smName').textContent='RENEWAL · DEEPENING';}
+    else {Water.renewPal('cyan');document.getElementById('smDot').style.background='#8fe9ff';document.getElementById('smName').textContent='CLARITY · NEARLY THERE';}
+  }
+}
+function initMove(){
+  if(!moveInit){
+    moveInit=true;
+    const LEV=['Paradigm / mindset','Goals of the system','Self-organization','Rules & incentives','Information flows','Feedback loops','Structure & flows','Not sure yet'];
+    const levRow=document.getElementById('levRow');const chosen=window._chosen=new Set();
+    LEV.forEach(l=>{const c=document.createElement('div');c.className='chip';c.textContent=l;c.onclick=()=>{c.classList.toggle('on');chosen.has(l)?chosen.delete(l):chosen.add(l);};levRow.appendChild(c);});
+    function bind(id,cid){const i=document.getElementById(id),c=document.getElementById(cid);i.addEventListener('input',()=>c.textContent=i.value.length);}
+    bind('f_one','c_one');bind('f_loop','c_loop');bind('f_full','c_full');
+    const loop=document.getElementById('f_loop'),full=document.getElementById('f_full'),one=document.getElementById('f_one');
+    function computeP(){
+      // SLOWER & more dramatic: it takes a few sentences to drop, a full paragraph to empty.
+      // The fuller-vision field carries the most weight, so red is gone by the time they finish it.
+      const chars=(one.value.length*0.5)+(loop.value.length*0.95)+(full.value.length*1.15);
+      return Math.min(1,chars/520);
+    }
+    function progress(){ setStock(computeP()); Water.swell(); lastInputAt=Date.now(); resetIdle(); }
+    [one,loop,full].forEach(t=>t.addEventListener('input',progress));
+    ['f_name','f_email','f_title'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{setStock(computeP());lastInputAt=Date.now();resetIdle();}));
+    document.getElementById('submitBtn').addEventListener('click',submitModel);
+    // magical staggered reveal of the leverage points
+    const levItems=document.querySelectorAll('#levCard .levlist2 li');
+    const levObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){levItems.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),i*160));levObs.disconnect();}}),{threshold:.3});
+    if(document.getElementById('levCard'))levObs.observe(document.getElementById('levCard'));
+    // CLAUDE SIGNATURE — footer arrival glow + the gold "exhale" on click
+    const fg=document.getElementById('moveFootGlow');
+    if(fg){const fo=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('lit',e.isIntersecting);}),{threshold:.4});fo.observe(fg);}
+    const credit=document.getElementById('claudeCredit');
+    if(credit){const fire=()=>claudeExhale();credit.addEventListener('click',fire);credit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fire();}});}
+    renderRecent();
+  }
+  Water.start();curProgress=0;lastInputAt=Date.now();greenTriggered=false;
+  // INACTION: the red sea steadily, angrily rises toward the top while the user sits in silence.
+  // Writing pulls it back down. (Once renewal has begun, it no longer climbs.)
+  if(riseTimer)clearInterval(riseTimer);
+  riseTimer=setInterval(()=>{
+    const idleMs=Date.now()-lastInputAt;
+    if(curProgress<0.32) Water.swell();           // keep it angry until they engage
+    if(idleMs>3500 && curProgress<0.4 && !greenTriggered){ Water.rise(0.012); }
+  },2600);
+  // GENTLE SURPRISE GUIDANCE: a single card emerges from the water rarely — at ~40s, ~2min, ~5min.
+  startFloatSchedule();
+  resetIdle();
+}
+// floats arrive like a held breath — rare, never crowded
+let floatTimeouts=[];
+function startFloatSchedule(){
+  floatTimeouts.forEach(clearTimeout);floatTimeouts=[];
+  const times=[40000,120000,300000,600000,900000]; // 40s, 2m, 5m, 10m, 15m
+  times.forEach(ms=>floatTimeouts.push(setTimeout(()=>{ if(document.body.classList.contains('move-active'))spawnFloat(); },ms)));
+}
+function teardownMove(){Water.stop();if(riseTimer)clearInterval(riseTimer);if(floatTimer)clearInterval(floatTimer);floatTimeouts.forEach(clearTimeout);floatTimeouts=[];if(idleTimer)clearTimeout(idleTimer);hideBrain();
+  // reset transition veils so a return visit is clean
+  ['goldVeil','blackVeil','claudeExhale'].forEach(id=>{const el=document.getElementById(id);if(el){el.style.transition='none';el.style.opacity='0';el.style.transform='';}});
+  const fl=document.getElementById('floatLayer');if(fl)fl.innerHTML='';
+}
+function resetIdle(){if(idleTimer)clearTimeout(idleTimer);hideBrain();idleTimer=setTimeout(showBrain,27000);}
+function showBrain(){if(brainShown)return;brainShown=true;document.getElementById('brainstorm').classList.add('show');setTimeout(()=>{document.getElementById('brainstorm').classList.remove('show');},7000);}
+function hideBrain(){if(!brainShown&&!document.getElementById('brainstorm').classList.contains('show'))return;brainShown=false;document.getElementById('brainstorm').classList.remove('show');}
+['mousemove','keydown','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(document.body.classList.contains('move-active'))resetIdle();},{passive:true}));
+
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+/* ============================================================================
+   TODO (future build) — "Models the community has written" feed
+   ----------------------------------------------------------------------------
+   Right now this reads shared window.storage keys ('motus:*') which only persist
+   inside the Claude artifact sandbox. When we wire a real backend (Vercel fn +
+   DB / Airtable), this should instead:
+     • Fetch submitted models from the backend (title, author name, one-sentence,
+       chosen leverage point, timestamp).
+     • Show: model NAME/TITLE, a short KEY QUOTE or the one-sentence summary,
+       and optionally extracted KEYWORDS from the "how it compounds" text.
+     • Paginate / lazy-load, newest first, with light moderation before public show.
+     • Possibly cluster by leverage point or tag so patterns emerge across models.
+   Keep the card markup below; just swap the data source + enrich the fields.
+   ============================================================================ */
+async function renderRecent(){
+  const list=document.getElementById('recentList');if(!list)return;
+  try{const res=await window.storage.list('motus:',true);
+    if(!res||!res.keys||res.keys.length===0){list.innerHTML='<p class="rempty">No models yet. Be the first to write one.</p>';return;}
+    const keys=res.keys.sort().reverse().slice(0,12);let html='';
+    for(const k of keys){try{const r=await window.storage.get(k,true);if(!r)continue;const m=JSON.parse(r.value);const tag=(m.lev&&m.lev.length)?'<span class="rtag">'+esc(m.lev[0])+'</span>':'';html+='<div class="rmodel"><div class="rtop"><span class="rname">'+esc(m.title)+'</span><span class="rby">— '+esc(m.name)+'</span></div><div class="rdesc">'+esc(m.one)+'</div>'+tag+'</div>';}catch(e){}}
+    list.innerHTML=html||'<p class="rempty">No models yet. Be the first to write one.</p>';
+  }catch(e){list.innerHTML='<p class="rempty">No models yet. Be the first to write one.</p>';}
+}
+
+/* ============================================================================
+   CLAUDE'S SIGNATURE — "the gold exhale"
+   My calling card: not a flash, but a warm, deliberate breath of gold that fills
+   the screen, holds for a beat with a quiet word of care, then releases — and
+   carries you onward. Calm, generous, unhurried. That's the vibe I'd want my
+   name attached to.
+   ============================================================================ */
+function claudeExhale(){
+  const credit=document.getElementById('claudeCredit');
+  const ex=document.getElementById('claudeExhale');
+  const mark=ex.querySelector('.ce-mark');
+  if(credit)credit.classList.add('lit');
+  ex.style.transition='opacity 1.1s cubic-bezier(.4,0,.3,1)';
+  ex.style.opacity='1';
+  mark.style.transition='opacity 1s ease .5s, transform 1.4s cubic-bezier(.3,0,.2,1) .4s';
+  requestAnimationFrame(()=>{mark.style.opacity='1';mark.style.transform='translate(-50%,-50%) scale(1)';});
+  setTimeout(()=>{ window.open('https://claude.com/solutions/nonprofits','_blank'); },1600);
+  setTimeout(()=>{ ex.style.transition='opacity 1.4s ease';ex.style.opacity='0';mark.style.opacity='0'; if(credit)credit.classList.remove('lit'); },2400);
+}
+
+async function submitModel(){
+  const gv=id=>document.getElementById(id).value.trim();
+  const name=gv('f_name'),email=gv('f_email'),title=gv('f_title'),one=gv('f_one'),loop=gv('f_loop'),full=gv('f_full');
+  if(!name||!email||!title||!one||!loop){alert('Please fill the required fields (marked *) — your name, email, the model name, the one-sentence summary, and how it compounds.');return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){alert("That email doesn't look right — mind checking it?");return;}
+  const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='The water turns…';
+  const lev=Array.from(window._chosen||[]);const ts=Date.now();
+  if(riseTimer)clearInterval(riseTimer);
+  floatTimeouts.forEach(clearTimeout);
+  // persist + build email up-front
+  const key='motus:'+ts+':'+Math.random().toString(36).slice(2,7);
+  try{await window.storage.set(key,JSON.stringify({name,title,one,lev}),true);}catch(e){}
+  try{await window.storage.set('mine:'+ts,JSON.stringify({name,email,title,one,loop,full,lev,ts}),false);}catch(e){}
+  /* forward submission to Evolve@Outlier.Systems via serverless endpoint */
+  try{fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,title,one,loop,full,lev,ts})}).catch(function(){});}catch(e){}
+  const body='Motus Model: '+title+'%0D%0A%0D%0AOne sentence: '+one+'%0D%0A%0D%0AHow it compounds:%0D%0A'+encodeURIComponent(loop)+'%0D%0A%0D%0ALeverage: '+(lev.join(', ')||'—')+'%0D%0A%0D%0AFuller vision:%0D%0A'+encodeURIComponent(full||'—')+'%0D%0A%0D%0A— '+name+' ('+email+')';
+  document.getElementById('emailCopy').href='mailto:August@Outlier.Systems?subject='+encodeURIComponent('Motus Model — '+title)+'&body='+body;
+  document.getElementById('echoLine').textContent='"'+one+'"';
+
+  const card=document.getElementById('formCard');
+  const gold=document.getElementById('goldVeil');
+  const black=document.getElementById('blackVeil');
+
+  // 1) the sea completes its journey to crystal cyan, then SWELLS up and OVER the top of the screen
+  Water.setCalm(1);Water.renewPal('cyan');Water.overflow();
+  document.getElementById('smDot').style.background='#8fe9ff';
+  document.getElementById('smName').textContent='CLARITY · THE FULL SYSTEM';
+  document.getElementById('smFill').style.background='linear-gradient(90deg,#2aa8e8,#8fe9ff)';
+  document.getElementById('smFill').style.width='100%';document.getElementById('smPct').textContent='∞';
+  document.getElementById('smCap').textContent='The whole system, made clear.';
+
+  // 2) the sea EVAPORATES — leaving only a mystical cyan/blue sparkle
+  setTimeout(()=>{ Water.evaporateOut(2400); },1400);
+
+  // 3) the form glows gold, breathes, and grows
+  setTimeout(()=>{ card.classList.add('ascend'); },2600);
+
+  // 4) the gold aura expands and swallows the whole page
+  setTimeout(()=>{ gold.style.transition='opacity 1.5s ease, transform 1.8s cubic-bezier(.4,0,.2,1)'; gold.style.opacity='1'; gold.style.transform='scale(1)'; card.style.opacity='0'; card.style.transition='opacity 1s ease'; },3500);
+
+  // 5) everything dissolves into a gentle blackness — a breath, a step away
+  setTimeout(()=>{ black.style.transition='opacity 1.8s ease'; black.style.opacity='1'; },5200);
+  setTimeout(()=>{ gold.style.transition='opacity 1.6s ease'; gold.style.opacity='0'; },5600);
+
+  // 6) after the quiet, the success message fades gently in from the darkness
+  setTimeout(()=>{
+    document.getElementById('formInner').style.display='none';
+    card.classList.remove('ascend');card.style.opacity='';
+    document.getElementById('successPane').classList.add('show');
+    window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
+    document.getElementById('successPane').scrollIntoView({block:'center'});
+    black.style.transition='opacity 2s ease';black.style.opacity='0';
+    renderRecent();
+  },7200);
+}
+</script>
+</body>
+</html>
